@@ -4,7 +4,36 @@ require __DIR__.'/vendor/autoload.php';
 
 $db = \PXP\Data\DB::init();
 
-$db->create('people', [
-    'name' => 'text not null',
-    'email' => 'text not null',
+$db->create('history_spotify_extended', [
+    'time' => 'string not null',
+    'duration' => 'int not null',
+    'title' => 'string not null',
+    'artist' => 'string not null',
+    'skipped' => 'boolean not null',
 ]);
+
+$db->sql('create unique index if not exists '.
+    'unique_history_spotify_extended_item on '.
+    'history_spotify_extended(time, title, artist)');
+
+$db->create('history_navidrome', [
+    'time' => 'string not null',
+    'duration' => 'int not null',
+    'title' => 'string not null',
+    'artist' => 'string not null',
+]);
+
+$db->sql('create unique index if not exists '.
+    'unique_history_navidrome on '.
+    'history_navidrome(time, title, artist)');
+
+$db->create('spotify_aliases', [
+    'spotify_title' => 'string not null',
+    'spotify_artist' => 'string not null',
+    'local_title' => 'string not null',
+    'local_artist' => 'string not null',
+]);
+
+$db->sql('create view if not exists history (time, duration, title, artist) '.
+    'as select time, duration, title, artist from history_navidrome '.
+    'union select time, duration, title, artist from history_spotify_extended');

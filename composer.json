@@ -4,7 +4,7 @@
     "type": "project",
     "require": {
         "ext-pdo": "*",
-        "leonickl/pxp-core": "^4.0.0"
+        "leonickl/pxp-core": "^5.0"
     },
     "require-dev": {
         "laravel/pint": "^1.24",

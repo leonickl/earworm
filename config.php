@@ -17,4 +17,9 @@ return [
         'components',
         'form',
     ],
+
+    'spotify-history-directory' => env('SPOTIFY_HISTORY_DIRECTORY'),
+    'local-music-directory' => env('LOCAL_MUSIC_DIRECTORY'),
+    'navidrome-database-file' => env('NAVIDROME_DATATBASE_FILE'),
+    'navidrome-user-id' => env('NAVIDROME_USER_ID'),
 ];
