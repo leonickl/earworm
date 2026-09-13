@@ -45,16 +45,16 @@
         },
         {
             "name": "leonickl/pxp-core",
-            "version": "v5.3.0",
+            "version": "v5.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/leonickl/pxp-core.git",
-                "reference": "a69dcfe5644813be7bbf11a9b3b0d544229c0691"
+                "reference": "f8e9dc1384d5ede07b504441939f62fedcc5170c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/leonickl/pxp-core/zipball/a69dcfe5644813be7bbf11a9b3b0d544229c0691",
-                "reference": "a69dcfe5644813be7bbf11a9b3b0d544229c0691",
+                "url": "https://api.github.com/repos/leonickl/pxp-core/zipball/f8e9dc1384d5ede07b504441939f62fedcc5170c",
+                "reference": "f8e9dc1384d5ede07b504441939f62fedcc5170c",
                 "shasum": ""
             },
             "require": {
@@ -86,9 +86,9 @@
             "description": "Core functionality for leonickl/pxp",
             "support": {
                 "issues": "https://github.com/leonickl/pxp-core/issues",
-                "source": "https://github.com/leonickl/pxp-core/tree/v5.3.0"
+                "source": "https://github.com/leonickl/pxp-core/tree/v5.3.1"
             },
-            "time": "2026-09-12T14:49:23+00:00"
+            "time": "2026-09-13T13:52:17+00:00"
         }
     ],
     "packages-dev": [
@@ -164,11 +164,11 @@
         },
         {
             "name": "phpstan/phpstan",
-            "version": "2.2.13",
+            "version": "2.2.14",
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/9ba9ac76ee9c5cf5b56d58eb5deec6315b7a0260",
-                "reference": "9ba9ac76ee9c5cf5b56d58eb5deec6315b7a0260",
+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/9c672e7a8e791dfc3d30e55f683e73fc0b63a3ac",
+                "reference": "9c672e7a8e791dfc3d30e55f683e73fc0b63a3ac",
                 "shasum": ""
             },
             "require": {
@@ -224,7 +224,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-03T20:38:19+00:00"
+            "time": "2026-09-12T21:39:33+00:00"
         }
     ],
     "aliases": [],
