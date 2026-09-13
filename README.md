@@ -1,3 +1,4 @@
-# PXP - A PHP Framework
+# MyMusic
 
-**Create project:**  `composer create-project leonickl/pxp pxp-test`
+View listening stats merged from Spotify and Navidrome.
+Additionally checks whether your favourite songs are available as local music files.
