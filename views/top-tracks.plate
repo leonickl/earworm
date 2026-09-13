@@ -19,7 +19,7 @@
     </form>
 </div>
 
-{{ if: count($tracks) > 0 }}
+{{ if: count($list) > 0 }}
     <div class="overflow-x-auto">
         <table class="styled w-full">
             <thead>
@@ -32,7 +32,7 @@
                 </tr>
             </thead>
             <tbody>
-                {{ each: $tracks as $index => $track }}
+                {{ each: $list as $index => $track }}
                     <tr>
                         <td class="text-light">{{ $index + 1 }}</td>
                         <td>{{ $track->title }}</td>

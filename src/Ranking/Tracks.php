@@ -5,38 +5,28 @@ namespace App\Ranking;
 use PXP\Data\DB;
 use PXP\Ds\Vector;
 
-class Tracks
+class Tracks extends Ranking
 {
-    public function __construct(private Criterion $criterion) {}
-
-    private function sql(int $limit): array
+    #[\Override]
+    protected function sql(int $limit): array
     {
         return match ($this->criterion) {
             Criterion::DURATION => ['select title, artist, sum(duration) as total '.
-                'from history group by title, artist '.
+                'from history group by title, artist collate nocase '.
                 'order by total desc limit ?', [$limit]],
             Criterion::COUNT => ['select title, artist, count(*) as total '.
-                'from history group by title, artist '.
+                'from history group by title, artist collate nocase '.
                 'order by total desc limit ?', [$limit]],
         };
     }
 
-    private function mutate(int $total): string
+    #[\Override]
+    public function mapper(object $record): object
     {
-        return match ($this->criterion) {
-            Criterion::DURATION => round($total / 1000 / 60 / 60, precision: 1)." h",
-            Criterion::COUNT => $total."×",
-        };
-    }
-
-    public function list(?int $limit = null): Vector
-    {
-        return DB::init()
-            ->select(...$this->sql($limit ?? 100))
-            ->map(fn ($track) => obj(
-                title: $track->title,
-                artist: $track->artist,
-                total: $this->mutate($track->total),
-            ));
+        return obj(
+            title: $record->title,
+            artist: $record->artist,
+            total: $this->mutate($record->total),
+        );
     }
 }

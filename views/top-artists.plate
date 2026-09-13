@@ -1,0 +1,45 @@
+<div class="row between items-center mb">
+    <div>
+        <h1 class="m-0">Top Artists</h1>
+        <h2 class="m-0 text-light">by <em>{{ $criterion->value }}</em></h2>
+    </div>
+
+    <form method="GET" class="row items-center m-0">
+        <select name="criterion">
+            {{ each: $criteria as $option }}
+                <option value="{{ $option->value }}" {{ $option === $criterion ? 'selected' : '' }}>
+                    {{ $option->value }}
+                </option>
+            {{ each; }}
+        </select>
+
+        <input type="number" min="1" max="1000" name="limit" value="{{ $limit }}" />
+
+        <input class="btn" type="submit" value="Sort" />
+    </form>
+</div>
+
+{{ if: count($list) > 0 }}
+    <div class="overflow-x-auto">
+        <table class="styled w-full">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Artist</th>
+                    <th class="text-center">{{ $criterion->value }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ each: $list as $index => $artist }}
+                    <tr>
+                        <td class="text-light">{{ $index + 1 }}</td>
+                        <td class="text-light">{{ $artist->artist }}</td>
+                        <td class="text-center text-bold">{{ $artist->total }}</td>
+                    </tr>
+                {{ each; }}
+            </tbody>
+        </table>
+    </div>
+{{ else: }}
+    <p class="text-light">No artists found yet.</p>
+{{ if; }}

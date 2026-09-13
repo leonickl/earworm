@@ -5,22 +5,27 @@ namespace App\Ranking;
 use PXP\Data\DB;
 use PXP\Ds\Vector;
 
-class Artists
+class Artists extends Ranking
 {
-    public function __construct(private Criterion $criterion) {}
-
-    private function sql(): string
+    #[\Override]
+    protected function sql(int $limit): array
     {
-        return match($this->criterion) {
-            Criterion::DURATION => 'select artist, sum(duration) as total '.
-                'from history_spotify_extended group by artist order by total desc',
-            Criterion::COUNT => 'select artist, count(*) as total '.
-                'from history_spotify_extended group by artist order by total desc',
+        return match ($this->criterion) {
+            Criterion::DURATION => ['select artist, sum(duration) as total '.
+                'from history group by artist collate nocase '.
+                'order by total desc limit ?', [$limit]],
+            Criterion::COUNT => ['select artist, count(*) as total '.
+                'from history group by artist collate nocase '.
+                'order by total desc limit ?', [$limit]],
         };
     }
 
-    public function list(): Vector
+    #[\Override]
+    protected function mapper(object $record): object
     {
-        return DB::init()->select($this->sql());
+        return obj(
+            artist: $record->artist,
+            total: $this->mutate($record->total),
+        );
     }
 }
