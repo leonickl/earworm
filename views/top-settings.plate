@@ -1,0 +1,46 @@
+<form method="GET" class="row items-center my">
+    {{ each: $types as $option }}
+        <input type="radio" name="type" id="{{ $option->value }}" value="{{ $option->value }}"
+            class="type-radio" {{ $option === $type ? 'checked' : '' }} />
+        <label for="{{ $option->value }}" class="btn secondary">{{ $option->value }}</label>
+    {{ each; }}
+
+    {{ if: isset($times) }}
+        <select name="time" style="width: 6rem">
+            {{ each: $times as $option }}
+                <option value="{{ $option }}" {{ $option === $time ? 'selected' : '' }}>
+                    {{ $option }}
+                </option>
+            {{ each; }}
+        </select>
+    {{ if; }}
+
+    <select name="criterion" style="width: 6rem">
+        {{ each: $criteria as $option }}
+            <option value="{{ $option->value }}" {{ $option === $criterion ? 'selected' : '' }}>
+                {{ $option->value }}
+            </option>
+        {{ each; }}
+    </select>
+
+    <input type="number" min="1" max="1000" name="limit" value="{{ $limit }}" style="width: 6rem" />
+
+    <input class="btn" type="submit" value="Sort" />
+</form>
+
+<style>
+    .type-radio {
+        display: none;
+    }
+
+    .type-radio + label.btn {
+        font-weight: normal;
+        border: 3px transparent solid;
+        padding: 0 5px;
+        margin: 0;
+    }
+
+    .type-radio:checked + label.btn {
+        border: 3px lightblue solid;
+    }
+</style>

@@ -1,23 +1,12 @@
-<div class="row between items-center mb">
-    <div>
-        <h1 class="m-0">Top Tracks</h1>
-        <h2 class="m-0 text-light">by <em>{{ $criterion->value }}</em></h2>
-    </div>
-
-    <form method="GET" class="row items-center m-0">
-        <select name="criterion">
-            {{ each: $criteria as $option }}
-                <option value="{{ $option->value }}" {{ $option === $criterion ? 'selected' : '' }}>
-                    {{ $option->value }}
-                </option>
-            {{ each; }}
-        </select>
-
-        <input type="number" min="1" max="1000" name="limit" value="{{ $limit }}" />
-
-        <input class="btn" type="submit" value="Sort" />
-    </form>
+<div>
+    <h1 class="m-0">Top Tracks</h1>
 </div>
+
+{{ plug: 'top-settings',
+    types: $types, type: $type,
+    times: $times, time: $time,
+    criteria: $criteria, criterion: $criterion,
+    limit: $limit }}
 
 {{ if: count($list) > 0 }}
     <div class="overflow-x-auto">

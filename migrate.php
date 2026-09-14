@@ -1,8 +1,10 @@
 <?php
 
+use PXP\Data\DB;
+
 require __DIR__.'/vendor/autoload.php';
 
-$db = \PXP\Data\DB::init();
+$db = DB::init();
 
 $db->create('history_spotify_extended', [
     'time' => 'string not null',
@@ -34,6 +36,6 @@ $db->create('spotify_aliases', [
     'local_artist' => 'string not null',
 ]);
 
-$db->sql('create view if not exists history (time, duration, title, artist) '.
-    'as select time, duration, title, artist from history_navidrome '.
-    'union select time, duration, title, artist from history_spotify_extended');
+$db->sql('create view if not exists history (time, duration, title, artist, created_at, modified_at, deleted_at) '.
+    'as select time, duration, title, artist, created_at, modified_at, deleted_at from history_navidrome '.
+    'union select time, duration, title, artist, created_at, modified_at, deleted_at from history_spotify_extended');

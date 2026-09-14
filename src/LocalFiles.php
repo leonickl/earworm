@@ -12,6 +12,12 @@ class LocalFiles
 
         $found = preg_grep("/$title - $artist.*/i", glob("$dir/*.*"));
 
+        if ($found === false) {
+            Log::log('invalid filename or so for '.json_encode(obj(title: $title, artist: $artist)));
+
+            return null;
+        }
+
         if (count($found) === 0) {
             return null;
         }

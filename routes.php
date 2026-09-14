@@ -1,10 +1,10 @@
 <?php
 
+use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
-use App\Controllers\ImportController;
-use PXP\Router\Route;
 use PXP\Http\Controllers\AssetController;
+use PXP\Router\Route;
 
 Route::get('/')->do(MainController::class, 'main');
 

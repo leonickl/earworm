@@ -2,9 +2,9 @@
 
 namespace App\Import;
 
-use PXP\Ds\Vector;
 use App\Models\NavidromeItem;
 use PXP\Data\DB;
+use PXP\Ds\Vector;
 
 class Navidrome extends Import
 {
@@ -14,7 +14,7 @@ class Navidrome extends Import
     {
         $this->navidromeDB = DB::init(config('navidrome-database-file'));
     }
-    
+
     #[\Override]
     protected function model(): string
     {
@@ -35,7 +35,7 @@ class Navidrome extends Import
         return $this->items()
             ->map(fn ($item) => NavidromeItem::new(
                 time: date("Y-m-d\TH:i:s\Z", $item->submission_time),
-                duration: (int)($item->duration * 1000),
+                duration: (int) ($item->duration * 1000),
                 title: $item->title,
                 artist: $item->artist,
             ));

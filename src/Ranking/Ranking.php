@@ -7,17 +7,34 @@ use PXP\Ds\Vector;
 
 abstract class Ranking
 {
-    public function __construct(protected Criterion $criterion) {}
+    public function __construct(
+        protected Type $type,
+        protected Criterion $criterion,
+        protected ?string $time,
+    ) {}
 
-    protected abstract function sql(int $limit): array;
+    abstract protected function sql(int $limit): array;
 
-    protected abstract function mapper(object $record): object;
+    abstract protected function mapper(object $record): object;
+
+    protected function timeliness(): string
+    {
+        $timeUnit = $this->type->timeUnit();
+
+        if ($this->time === null || $timeUnit === null) {
+            return '';
+        }
+
+        $pattern = $timeUnit::fromString($this->time)->pattern();
+
+        return "where time like '".$pattern."'";
+    }
 
     protected function mutate(int $total): string
     {
         return match ($this->criterion) {
-            Criterion::DURATION => round($total / 1000 / 60 / 60, precision: 1)." h",
-            Criterion::COUNT => $total."×",
+            Criterion::DURATION => round($total / 1000 / 60 / 60, precision: 1).' h',
+            Criterion::COUNT => $total.'×',
         };
     }
 

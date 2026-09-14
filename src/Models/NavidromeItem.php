@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use PXP\Ds\Vector;
 use PXP\Data\Model;
 
 /**

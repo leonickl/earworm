@@ -3,14 +3,12 @@
 namespace App\Import;
 
 use PXP\Ds\Vector;
-use App\Models\NavidromeItem;
-use PXP\Data\DB;
 
 abstract class Import
 {
-    protected abstract function model(): string;
+    abstract protected function model(): string;
 
-    protected abstract function process(): Vector;
+    abstract protected function process(): Vector;
 
     public function persistPart(int $batchSize = 1000)
     {
@@ -29,6 +27,7 @@ abstract class Import
                 $stack = [];
 
                 yield "inserted $counter/$total\n";
+
                 continue;
             }
         }

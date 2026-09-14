@@ -1,9 +1,9 @@
 <?php
 
-use PXP\Console\Command;
-use App\Import\SpotifyExtended;
 use App\Import\Navidrome;
+use App\Import\SpotifyExtended;
 use App\Ranking;
+use PXP\Console\Command;
 
 Command::new('import:spotify-extended', function () {
     new SpotifyExtended()->persistAll();
@@ -13,7 +13,7 @@ Command::new('import:navidrome', function () {
     new Navidrome()->persistAll();
 });
 
-Command::new('top:tracks', function (string $criterion = null) {
+Command::new('top:tracks', function (?string $criterion = null) {
     if ($criterion === null) {
         exit("enter criterion\n");
     }
@@ -21,7 +21,7 @@ Command::new('top:tracks', function (string $criterion = null) {
     new Ranking\Tracks(Ranking\Criterion::from($criterion))->list()->dd();
 });
 
-Command::new('top:artists', function (string $criterion = null) {
+Command::new('top:artists', function (?string $criterion = null) {
     if ($criterion === null) {
         exit("enter criterion\n");
     }

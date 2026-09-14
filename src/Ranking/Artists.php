@@ -2,9 +2,6 @@
 
 namespace App\Ranking;
 
-use PXP\Data\DB;
-use PXP\Ds\Vector;
-
 class Artists extends Ranking
 {
     #[\Override]
@@ -12,10 +9,10 @@ class Artists extends Ranking
     {
         return match ($this->criterion) {
             Criterion::DURATION => ['select artist, sum(duration) as total '.
-                'from history group by artist collate nocase '.
+                'from history '.$this->timeliness().' group by artist collate nocase '.
                 'order by total desc limit ?', [$limit]],
             Criterion::COUNT => ['select artist, count(*) as total '.
-                'from history group by artist collate nocase '.
+                'from history '.$this->timeliness().' group by artist collate nocase '.
                 'order by total desc limit ?', [$limit]],
         };
     }

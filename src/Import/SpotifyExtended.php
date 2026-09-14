@@ -2,9 +2,8 @@
 
 namespace App\Import;
 
-use PXP\Ds\Vector;
 use App\Models\SpotifyExtendedItem;
-use PXP\Data\DB;
+use PXP\Ds\Vector;
 
 class SpotifyExtended extends Import
 {
@@ -14,7 +13,7 @@ class SpotifyExtended extends Import
     {
         $this->dir = config('spotify-history-directory');
     }
-    
+
     #[\Override]
     protected function model(): string
     {
