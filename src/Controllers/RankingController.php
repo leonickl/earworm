@@ -24,8 +24,6 @@ class RankingController extends Controller
             $req->limit->int()->default('50')->min(1)->max(1000),
         ]);
 
-        $timeUnit = $data->type->timeUnit();
-
         $list = new $class(
             type: $data->type,
             criterion: $data->criterion,
@@ -38,8 +36,8 @@ class RankingController extends Controller
             'types' => Type::cases(),
             'type' => $data->type,
 
-            'times' => isset($timeUnit) ? $timeUnit::all() : null,
-            'time' => isset($timeUnit) ? $timeUnit::fromString($data->time)->toString() : null,
+            'times' => $data->type->times(),
+            'time' => $data->type->formatTime($data->time),
 
             'criteria' => Criterion::cases(),
             'criterion' => $data->criterion,

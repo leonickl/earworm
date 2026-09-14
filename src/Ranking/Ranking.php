@@ -19,15 +19,7 @@ abstract class Ranking
 
     protected function timeliness(): string
     {
-        $timeUnit = $this->type->timeUnit();
-
-        if ($this->time === null || $timeUnit === null) {
-            return '';
-        }
-
-        $pattern = $timeUnit::fromString($this->time)->pattern();
-
-        return "where time like '".$pattern."'";
+        return $this->type->timeliness($this->time ?? date('Y-m'));
     }
 
     protected function mutate(int $total): string
