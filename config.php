@@ -1,5 +1,8 @@
 <?php
 
+use PXP\Auth\Models\User;
+use PXP\Auth\Models\Identity;
+
 return [
     'title' => 'MyMusic',
 
@@ -23,4 +26,12 @@ return [
     'local-music-directory' => env('LOCAL_MUSIC_DIRECTORY'),
     'navidrome-database-file' => env('NAVIDROME_DATATBASE_FILE'),
     'navidrome-user-id' => env('NAVIDROME_USER_ID'),
+
+    'modules' => [
+        'auth' => 'leonickl/pxp-auth',
+    ],
+
+    'resolver' => [
+        Identity::class => User::class,
+    ],
 ];

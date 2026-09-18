@@ -39,3 +39,19 @@ $db->create('spotify_aliases', [
 $db->sql('create view if not exists history (time, duration, title, artist, created_at, modified_at, deleted_at) '.
     'as select time, duration, title, artist, created_at, modified_at, deleted_at from history_navidrome '.
     'union select time, duration, title, artist, created_at, modified_at, deleted_at from history_spotify_extended');
+
+$db->create('users', [
+    'email' => 'text not null',
+    'password_hash' => 'text not null',
+    'role' => 'int not null default 0',
+    'name' => "string not null default ''",
+    'verified' => 'int not null default 0',
+]);
+
+$db->sql('create unique index if not exists '.
+    'unique_users_email on users(email)');
+
+$db->create('verification_link', [
+    'token' => 'string not null',
+    'user_id' => 'int references user(id)',
+]);
