@@ -45,7 +45,14 @@ $db->sql(<<<'SQL'
     as
     select * from (
         select time, duration, title, artist, created_at, modified_at, deleted_at from history_navidrome
-        union select time, duration, title, artist, created_at, modified_at, deleted_at from history_spotify_extended
+        union
+        select hist.time, hist.duration,
+            coalesce(ali.local_title, hist.title) as title,
+            coalesce(ali.local_artist, hist.artist) as artist,
+            hist.created_at, hist.modified_at, hist.deleted_at
+        from history_spotify_extended as hist
+        left join spotify_aliases as ali
+        on hist.title = ali.spotify_title and hist.artist = ali.spotify_artist
     ) as sub
     where artist not in (select artist from blacklist_artists)
 SQL);
