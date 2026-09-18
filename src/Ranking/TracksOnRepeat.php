@@ -2,9 +2,6 @@
 
 namespace App\Ranking;
 
-use PXP\Ds\Vector;
-use PXP\Data\DB;
-
 class TracksOnRepeat extends Ranking
 {
     #[\Override]
@@ -63,5 +60,3 @@ class TracksOnRepeat extends Ranking
         );
     }
 }
-
-

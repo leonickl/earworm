@@ -3,12 +3,12 @@
 use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
-use PXP\Http\Controllers\AssetController;
-use PXP\Router\Route;
 use PXP\Auth\Controllers\LoginController;
 use PXP\Auth\Controllers\VerificationController;
 use PXP\Auth\Middleware\InteractiveAuth;
 use PXP\Auth\Middleware\VerifiedEmail;
+use PXP\Http\Controllers\AssetController;
+use PXP\Router\Route;
 
 Route::get('/')->do(MainController::class, 'main')
     ->name('main');

@@ -1,7 +1,7 @@
 <?php
 
-use PXP\Auth\Models\User;
 use PXP\Auth\Models\Identity;
+use PXP\Auth\Models\User;
 
 return [
     'title' => 'MyMusic',
