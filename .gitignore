@@ -4,3 +4,5 @@ vendor
 storage
 cache
 .env
+backup.sh
+list-backups.sh
