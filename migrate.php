@@ -14,9 +14,11 @@ $db->create('history_spotify_extended', [
     'skipped' => 'boolean not null',
 ]);
 
-$db->sql('create unique index if not exists '.
-    'unique_history_spotify_extended_item on '.
-    'history_spotify_extended(time, title, artist)');
+$db->sql(<<<'SQL'
+    create unique index if not exists
+    unique_history_spotify_extended_item on
+    history_spotify_extended(time, title, artist)
+SQL);
 
 $db->create('history_navidrome', [
     'time' => 'string not null',
@@ -25,9 +27,11 @@ $db->create('history_navidrome', [
     'artist' => 'string not null',
 ]);
 
-$db->sql('create unique index if not exists '.
-    'unique_history_navidrome on '.
-    'history_navidrome(time, title, artist)');
+$db->sql(<<<'SQL'
+    create unique index if not exists
+    unique_history_navidrome on
+    history_navidrome(time, title, artist)
+SQL);
 
 $db->create('spotify_aliases', [
     'spotify_title' => 'string not null',
@@ -36,9 +40,15 @@ $db->create('spotify_aliases', [
     'local_artist' => 'string not null',
 ]);
 
-$db->sql('create view if not exists history (time, duration, title, artist, created_at, modified_at, deleted_at) '.
-    'as select time, duration, title, artist, created_at, modified_at, deleted_at from history_navidrome '.
-    'union select time, duration, title, artist, created_at, modified_at, deleted_at from history_spotify_extended');
+$db->sql(<<<'SQL'
+    create view if not exists history (time, duration, title, artist, created_at, modified_at, deleted_at)
+    as
+    select * from (
+        select time, duration, title, artist, created_at, modified_at, deleted_at from history_navidrome
+        union select time, duration, title, artist, created_at, modified_at, deleted_at from history_spotify_extended
+    ) as sub
+    where artist not in (select artist from blacklist_artists)
+SQL);
 
 $db->create('users', [
     'email' => 'text not null',
@@ -48,10 +58,16 @@ $db->create('users', [
     'verified' => 'int not null default 0',
 ]);
 
-$db->sql('create unique index if not exists '.
-    'unique_users_email on users(email)');
+$db->sql(<<<'SQL'
+    create unique index if not exists
+    unique_users_email on users(email)
+SQL);
 
 $db->create('verification_link', [
     'token' => 'string not null',
     'user_id' => 'int references user(id)',
+]);
+
+$db->create('blacklist_artists', [
+    'artist' => 'string not null',
 ]);
