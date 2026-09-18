@@ -1,9 +1,12 @@
 <form method="GET" class="row items-center my">
-    {{ each: $types as $option }}
-        <input type="radio" name="type" id="{{ $option->value }}" value="{{ $option->value }}"
-            class="type-radio" {{ $option === $type ? 'checked' : '' }} />
-        <label for="{{ $option->value }}" class="btn secondary">{{ $option->value }}</label>
-    {{ each; }}
+
+    <select name="type" style="width: 6rem">
+        {{ each: $types as $option }}
+            <option value="{{ $option->value }}" {{ $option === $type ? 'selected' : '' }}>
+                {{ $option->value }}
+            </option>
+        {{ each; }}
+    </select>
 
     {{ if: isset($times) }}
         <select name="time" style="width: 6rem">

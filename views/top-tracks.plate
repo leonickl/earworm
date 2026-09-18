@@ -29,9 +29,7 @@
                         <td class="text-center text-bold">{{ $track->total }}</td>
                         <td>
                             {{ if: $track = $existsLocally($track->title, $track->artist) }}
-                                {{ $track }}
-                            {{ else: }}
-                                no
+                                {{ plug: 'icons/check', track: $track }}
                             {{ if; }}
                         </td>
                     </tr>

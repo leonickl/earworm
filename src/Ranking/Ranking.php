@@ -19,7 +19,7 @@ abstract class Ranking
 
     protected function timeliness(): string
     {
-        return $this->type->timeliness($this->time ?? date('Y-m'));
+        return $this->type->timeliness($this->time ?? date('Y-m')) ?? '';
     }
 
     protected function mutate(int $total): string
