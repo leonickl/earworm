@@ -11,7 +11,6 @@ enum Type: string
     case LIFETIME = 'lifetime';
     case YEARLY = 'yearly';
     case MONTHLY = 'monthly';
-    case RANGE = 'range';
     case RECENT = 'recent';
 
     public function times(): ?Vector
