@@ -9,11 +9,12 @@ class LocalFiles
     public function exists(string $title, string $artist): ?string
     {
         $dir = config('local-music-directory');
+        $filename = preg_quote("$title - $artist.", '/');
 
-        $found = preg_grep("/$title - $artist.*/i", glob("$dir/*.*"));
+        $found = preg_grep("/$filename*/i", glob("$dir/*.*"));
 
         if ($found === false) {
-            Log::log('invalid filename or so for '.json_encode(obj(title: $title, artist: $artist)));
+            Log::log("invalid filename or so for '$title - $artist'");
 
             return null;
         }
