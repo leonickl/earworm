@@ -21,9 +21,9 @@
             <tbody>
                 {{ each: $list as $index => $artist }}
                     <tr>
-                        <td class="text-light">{{ $index + 1 }}</td>
-                        <td class="text-light">{{ $artist->artist }}</td>
-                        <td class="text-center text-bold">{{ $artist->total }}</td>
+                        <td class="td-rank text-light">{{ $index + 1 }}</td>
+                        <td class="td-artist text-light">{{ $artist->artist }}</td>
+                        <td class="td-meta text-center text-bold">{{ $artist->total }}</td>
                     </tr>
                 {{ each; }}
             </tbody>

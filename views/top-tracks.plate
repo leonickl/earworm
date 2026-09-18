@@ -23,11 +23,11 @@
             <tbody>
                 {{ each: $list as $index => $track }}
                     <tr>
-                        <td class="text-light">{{ $index + 1 }}</td>
-                        <td>{{ $track->title }}</td>
-                        <td class="text-light">{{ $track->artist }}</td>
-                        <td class="text-center text-bold">{{ $track->total }}</td>
-                        <td>
+                        <td class="td-rank text-light">{{ $index + 1 }}</td>
+                        <td class="td-title">{{ $track->title }}</td>
+                        <td class="td-artist text-light">{{ $track->artist }}</td>
+                        <td class="td-meta text-center text-bold">{{ $track->total }}</td>
+                        <td class="td-check">
                             {{ if: $track = $existsLocally($track->title, $track->artist) }}
                                 {{ plug: 'icons/check', track: $track }}
                             {{ if; }}

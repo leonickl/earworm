@@ -16,6 +16,7 @@ return [
         'notification',
         'components',
         'form',
+        'mobile',
     ],
 
     'spotify-history-directory' => env('SPOTIFY_HISTORY_DIRECTORY'),

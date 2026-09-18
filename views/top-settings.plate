@@ -1,4 +1,4 @@
-<form method="GET" class="row items-center my">
+<form method="GET" class="row items-center my settings-form">
 
     <select name="type" style="width: 6rem">
         {{ each: $types as $option }}

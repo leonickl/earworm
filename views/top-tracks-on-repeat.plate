@@ -2,7 +2,7 @@
     <h1 class="m-0">Top Tracks on Repeat</h1>
 </div>
 
-<form method="GET" class="row items-center my">
+<form method="GET" class="row items-center my settings-form">
     <select name="criterion" style="width: 6rem">
         {{ each: $criteria as $option }}
             <option value="{{ $option->value }}" {{ $option === $criterion ? 'selected' : '' }}>
@@ -18,7 +18,7 @@
 
 {{ if: count($list) > 0 }}
     <div class="overflow-x-auto">
-        <table class="styled w-full">
+        <table class="styled w-full on-repeat">
             <thead>
                 <tr>
                     <th>#</th>
@@ -33,13 +33,13 @@
             <tbody>
                 {{ each: $list as $index => $track }}
                     <tr>
-                        <td class="text-light">{{ $index + 1 }}</td>
-                        <td>{{ $track->title }}</td>
-                        <td class="text-light">{{ $track->artist }}</td>
-                        <td class="text-center text-bold">{{ $track->total_duration }}</td>
-                        <td class="text-center text-bold">{{ $track->total_count }}</td>
-                        <td class="text-center text-bold">{{ $track->repeatcount }}</td>
-                        <td>
+                        <td class="td-rank text-light">{{ $index + 1 }}</td>
+                        <td class="td-title">{{ $track->title }}</td>
+                        <td class="td-artist text-light">{{ $track->artist }}</td>
+                        <td class="td-meta text-center text-bold">{{ $track->total_duration }}</td>
+                        <td class="td-meta text-center text-bold">{{ $track->total_count }}</td>
+                        <td class="td-meta text-center text-bold">{{ $track->repeatcount }}</td>
+                        <td class="td-check">
                             {{ if: $track = $existsLocally($track->title, $track->artist) }}
                                 {{ plug: 'icons/check', track: $track }}
                             {{ if; }}
