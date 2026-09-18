@@ -3,7 +3,6 @@
 namespace App\Ranking;
 
 use App\Ranking\Time\Month;
-use App\Ranking\Time\Time;
 use App\Ranking\Time\Year;
 use PXP\Ds\Vector;
 
