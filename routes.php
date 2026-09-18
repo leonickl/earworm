@@ -11,6 +11,7 @@ Route::get('/')->do(MainController::class, 'main');
 Route::get('/top')->do(RankingController::class, 'top')->name('top');
 Route::get('/top/tracks')->do(RankingController::class, 'topTracks')->name('top.tracks');
 Route::get('/top/artists')->do(RankingController::class, 'topArtists')->name('top.artists');
+Route::get('/top/tracks')->do(RankingController::class, 'topTracksOnRepeat')->name('top.tracks.on.repeat');
 
 Route::get('/import')->do(ImportController::class, 'form');
 Route::post('/import')->do(ImportController::class, 'store');

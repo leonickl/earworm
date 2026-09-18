@@ -3,4 +3,5 @@
 <div class="column">
     <a class="btn" href="{{ route('top.tracks') }}">Tracks</a>
     <a class="btn" href="{{ route('top.artists') }}">Artists</a>
+    <a class="btn" href="{{ route('top.tracks.on.repeat') }}">Tracks on Repeat</a>
 </div>

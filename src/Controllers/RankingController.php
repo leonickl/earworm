@@ -7,6 +7,7 @@ use App\Ranking\Artists;
 use App\Ranking\Criterion;
 use App\Ranking\Ranking;
 use App\Ranking\Tracks;
+use App\Ranking\TracksOnRepeat;
 use App\Ranking\Type;
 use PXP\Http\Controllers\Controller;
 
@@ -56,6 +57,11 @@ class RankingController extends Controller
     public function topArtists()
     {
         return $this->topList(Artists::class, 'top-artists');
+    }
+
+    public function topTracksOnRepeat()
+    {
+        return $this->topList(TracksOnRepeat::class, 'top-tracks-on-repeat');
     }
 
     public function top()

@@ -1,0 +1,71 @@
+<div>
+    <h1 class="m-0">Top Tracks on Repeat</h1>
+</div>
+
+<form method="GET" class="row items-center my">
+    <select name="criterion" style="width: 6rem">
+        {{ each: $criteria as $option }}
+            <option value="{{ $option->value }}" {{ $option === $criterion ? 'selected' : '' }}>
+                {{ $option->value }}
+            </option>
+        {{ each; }}
+    </select>
+
+    <input type="number" min="1" max="1000" name="limit" value="{{ $limit }}" style="width: 6rem" />
+
+    <input class="btn" type="submit" value="Sort" />
+</form>
+
+{{ if: count($list) > 0 }}
+    <div class="overflow-x-auto">
+        <table class="styled w-full">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Artist</th>
+                    <th>Duration</th>
+                    <th>Count</th>
+                    <th>Repeat</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ each: $list as $index => $track }}
+                    <tr>
+                        <td class="text-light">{{ $index + 1 }}</td>
+                        <td>{{ $track->title }}</td>
+                        <td class="text-light">{{ $track->artist }}</td>
+                        <td class="text-center text-bold">{{ $track->total_duration }}</td>
+                        <td class="text-center text-bold">{{ $track->total_count }}</td>
+                        <td class="text-center text-bold">{{ $track->repeatcount }}</td>
+                        <td>
+                            {{ if: $track = $existsLocally($track->title, $track->artist) }}
+                                {{ plug: 'icons/check', track: $track }}
+                            {{ if; }}
+                        </td>
+                    </tr>
+                {{ each; }}
+            </tbody>
+        </table>
+    </div>
+{{ else: }}
+    <p class="text-light">No tracks found yet.</p>
+{{ if; }}
+
+<style>
+    .type-radio {
+        display: none;
+    }
+
+    .type-radio + label.btn {
+        font-weight: normal;
+        border: 3px transparent solid;
+        padding: 0 5px;
+        margin: 0;
+    }
+
+    .type-radio:checked + label.btn {
+        border: 3px lightblue solid;
+    }
+</style>
