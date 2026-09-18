@@ -4,7 +4,7 @@ return [
     'title' => 'MyMusic',
 
     'app-url' => env('APP_URL', 'http://localhost:8085'),
-    'port' => 8085,
+    'port' => env('APP_PORT', 8085),
 
     'css' => [
         'media',
