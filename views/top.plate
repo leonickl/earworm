@@ -1,0 +1,6 @@
+<h1>Top</h1>
+
+<div class="column">
+    <a class="btn" href="{{ route('top.tracks') }}">Tracks</a>
+    <a class="btn" href="{{ route('top.artists') }}">Artists</a>
+</div>

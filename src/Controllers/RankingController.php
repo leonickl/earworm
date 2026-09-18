@@ -15,7 +15,7 @@ class RankingController extends Controller
     /**
      * @param  class-string<Ranking>  $class
      */
-    private function top(string $class, string $view)
+    private function topList(string $class, string $view)
     {
         $data = request()->validate(fn ($req) => [
             $req->type->enum(Type::class)->default('lifetime'),
@@ -50,11 +50,16 @@ class RankingController extends Controller
 
     public function topTracks()
     {
-        return $this->top(Tracks::class, 'top-tracks');
+        return $this->topList(Tracks::class, 'top-tracks');
     }
 
     public function topArtists()
     {
-        return $this->top(Artists::class, 'top-artists');
+        return $this->topList(Artists::class, 'top-artists');
+    }
+
+    public function top()
+    {
+        return view('top');
     }
 }

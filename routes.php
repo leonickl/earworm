@@ -8,8 +8,9 @@ use PXP\Router\Route;
 
 Route::get('/')->do(MainController::class, 'main');
 
-Route::get('/top/tracks')->do(RankingController::class, 'topTracks');
-Route::get('/top/artists')->do(RankingController::class, 'topArtists');
+Route::get('/top')->do(RankingController::class, 'top')->name('top');
+Route::get('/top/tracks')->do(RankingController::class, 'topTracks')->name('top.tracks');
+Route::get('/top/artists')->do(RankingController::class, 'topArtists')->name('top.artists');
 
 Route::get('/import')->do(ImportController::class, 'form');
 Route::post('/import')->do(ImportController::class, 'store');

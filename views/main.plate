@@ -1,1 +1,5 @@
 <h1>My Music</h1>
+
+<div class="column">
+    <a class="btn" href="{{ route('top') }}">Top</a>
+</div>
