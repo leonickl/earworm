@@ -1,12 +1,25 @@
 <?php
 
 use App\Import\Navidrome;
+use App\Import\Spotify;
 use App\Import\SpotifyExtended;
 use App\Ranking;
 use PXP\Console\Command;
 
 Command::new('import:spotify-extended', function () {
     new SpotifyExtended()->persistAll();
+});
+
+Command::new('import:spotify', function (?string $session_id = null) {
+    if ($session_id === null) {
+        exit("pass the session id (find it in the app settings)\n");
+    }
+
+    session_abort();
+    session_id($session_id);
+    session_start();
+
+    new Spotify()->persistAll();
 });
 
 Command::new('import:navidrome', function () {

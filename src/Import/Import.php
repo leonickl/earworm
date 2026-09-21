@@ -10,7 +10,7 @@ abstract class Import
 
     abstract protected function process(): Vector;
 
-    public function persistPart(int $batchSize = 1000)
+    public function persistPart(int $batchSize = 1000, int $offset = 0)
     {
         $items = $this->process();
         $stack = [];
@@ -18,9 +18,9 @@ abstract class Import
         $before = static::model()::count();
 
         $total = count($items);
-        $counter = 0;
+        $counter = $batchSize * $offset;
 
-        foreach ($items as $item) {
+        foreach ($items->skip($offset * $batchSize) as $item) {
             $stack[] = $item;
             $counter++;
 

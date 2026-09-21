@@ -1,7 +1,108 @@
 <h1>Settings</h1>
 
-{{ if: $spotifyConnected }}
-    <a class="btn" href="{{ route('spotify-disconnect') }}">Disconnect Spotify</a>
-{{ else: }}
-    <a class="btn" href="{{ route('spotify-connect') }}">Connect Spotify</a>
-{{ if; }}
+<div class="column">
+
+    <h2>Import</h2>
+
+    <button class="btn" id="import-spotify-extended">Import Spotify Extended</button>
+    <button class="btn" id="import-spotify">Import Spotify</button>
+    <button class="btn" id="import-navidrome">Import Navidrome</button>
+
+    <button class="btn warn hidden" id="abort-import">Abort Import</button>
+
+
+    <h2>Spotify</h2>
+
+    {{ if: $spotify_connected }}
+        <a class="btn" href="{{ route('spotify-disconnect') }}">Disconnect Spotify</a>
+    {{ else: }}
+        <a class="btn" href="{{ route('spotify-connect') }}">Connect Spotify</a>
+    {{ if; }}
+
+
+    <h2>Session</h2>
+
+    <button class="btn" id="copy-session-id">Copy Session ID</button>
+</div>
+
+<script>
+    let importRunning = false
+
+    const buttonAbort = document.querySelector('#abort-import')
+
+    document.querySelector('#copy-session-id').addEventListener('click', () => {
+         navigator.clipboard.writeText("{{ $session_id }}")
+         alert('Copied PHPSESSID to clipboard')
+    })
+
+    document.querySelector('#import-spotify-extended').addEventListener('click', () => {
+        importFrom('spotify-extended')
+    })
+
+    document.querySelector('#import-spotify').addEventListener('click', () => {
+        importFrom('spotify')
+    })
+
+    document.querySelector('#import-navidrome').addEventListener('click', () => {
+        importFrom('navidrome')
+    })
+
+    buttonAbort.addEventListener('click', () => {
+        importRunning = false
+    })
+
+    document.querySelector('main').insertAdjacentHTML('afterbegin', `
+        <div id="import-notification" class="notification hidden">
+            <p class="m-0 p-0"></p>
+        </div>
+    `)
+
+    function notify(text, type, lifetime = 3000) {
+        const notification = document.querySelector('#import-notification')
+        
+        if (text) {
+            notification.querySelector('p').textContent = text
+        }
+
+        notification.setAttribute('class', `notification ${type}`)
+    }
+
+    function importFrom(source, offset = 0) {        
+        importRunning = true
+        buttonAbort.classList.remove('hidden')
+
+        fetch(`/import/${source}?offset=${offset}`, {method: 'POST'})
+            .then(res => res.json())
+            .then(info => {
+                if (! importRunning) {
+                    notify('aborted import', 'warn')
+                    buttonAbort.classList.add('hidden')
+
+                    return
+                }
+
+                if (! info) {
+                    notify(null, 'success')
+                    buttonAbort.classList.add('hidden')
+                    importRunning = false
+
+                    return
+                }
+
+                console.log(info)
+                notify(`inserted ${info.diff} (${info.counter}/${info.total})`, 'info')
+                importFrom(source, offset + 1)
+            })
+            .catch(console.error)
+    }
+</script>
+
+<style>
+    .hidden {
+        display: none;
+    }
+
+    h2 {
+        margin: 0;
+    }
+</style>

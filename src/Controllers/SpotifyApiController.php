@@ -5,6 +5,7 @@ namespace App\Controllers;
 use App\SpotifyApi;
 use PXP\Http\Controllers\Controller;
 use PXP\Http\Response\Redirect;
+use PXP\Http\Response\View;
 use PXP\Lib\Notification;
 
 class SpotifyApiController extends Controller
@@ -33,6 +34,21 @@ class SpotifyApiController extends Controller
         Notification::warn('Spotify disconnected');
 
         return Redirect::route('settings');
+    }
+
+    public function recentlyPlayed(): View
+    {
+        $data = request()->validate(fn ($req) => [
+            $req->limit->int()->nullable(),
+        ]);
+
+        $response = $this->api()->recentlyPlayed(
+            limit: $data->limit ?: null,
+        );
+
+        return view('spotify.recently-played', [
+            'items' => $response->items,
+        ]);
     }
 
     private function api(): SpotifyApi

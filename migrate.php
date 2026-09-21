@@ -20,6 +20,19 @@ $db->sql(<<<'SQL'
     history_spotify_extended(time, title, artist)
 SQL);
 
+$db->create('history_spotify', [
+    'time' => 'string not null',
+    'duration' => 'int not null',
+    'title' => 'string not null',
+    'artist' => 'string not null',
+]);
+
+$db->sql(<<<'SQL'
+    create unique index if not exists
+    unique_history_spotify_item on
+    history_spotify(time, title, artist)
+SQL);
+
 $db->create('history_navidrome', [
     'time' => 'string not null',
     'duration' => 'int not null',

@@ -1,0 +1,23 @@
+<h1>Recently Played</h1>
+
+<div class="overflow-x-auto">
+    <table class="styled w-full">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{ each: $items as $item }}
+                <tr>
+                    <td>{{ $item['track']['name'] }}</td>
+                    <td>{{ $item['track']['artists'][0]['name'] }}</td>
+                    <td>{{ $item['played_at'] }}</td>
+                </tr>
+            {{ each; }}
+        </tbody>
+    </table>
+</div>

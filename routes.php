@@ -28,8 +28,9 @@ Route::group(
     Route::get('/settings')->do(SettingsController::class, 'index')
         ->name('settings'),
 
-    Route::get('/import')->do(ImportController::class, 'form'),
-    Route::post('/import')->do(ImportController::class, 'store'),
+    Route::post('/import/spotify-extended')->do(ImportController::class, 'spotifyExtended'),
+    Route::post('/import/spotify')->do(ImportController::class, 'spotify'),
+    Route::post('/import/navidrome')->do(ImportController::class, 'navidrome'),
 
     Route::get('/spotify-callback')->do(SpotifyApiController::class, 'callback')
         ->name('spotify-redirect'),
@@ -38,6 +39,9 @@ Route::group(
         ->name('spotify-connect'),
     Route::get('/spotify/disconnect')->do(SpotifyApiController::class, 'disconnect')
         ->name('spotify-disconnect'),
+
+    Route::get('/spotify/recently-played')->do(SpotifyApiController::class, 'recentlyPlayed')
+        ->name('spotify-recently-played'),
 )
     ->middleware(InteractiveAuth::class)
     ->middleware(VerifiedEmail::class);

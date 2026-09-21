@@ -13,7 +13,7 @@ class SpotifyApi
 
     private const TOKEN_URL = 'https://accounts.spotify.com/api/token';
 
-    public function __construct() {}
+    private const RECENTLY_PLAYED_URL = 'https://api.spotify.com/v1/me/player/recently-played';
 
     public function redirect(): string
     {
@@ -59,6 +59,44 @@ class SpotifyApi
         ]);
 
         $this->store($tokens);
+    }
+
+    /**
+     * Return the recently played items.
+     *
+     * @return Obj<array<string, mixed>>
+     */
+    public function recentlyPlayed(?int $limit = null): Obj
+    {
+        if (! $this->isAuthenticated()) {
+            error(RuntimeException::class, 'Spotify not connected');
+        }
+
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'header' => 'Authorization: Bearer '.$this->accessToken(),
+                'ignore_errors' => true,
+            ],
+        ]);
+
+        $params = [
+            'limit' => max(1, min(50, $limit ?: 50)),
+        ];
+
+        $response = file_get_contents(self::RECENTLY_PLAYED_URL.'?'.http_build_query($params), false, $context);
+
+        if ($response === false) {
+            error(RuntimeException::class, 'Unable to reach the Spotify recently played endpoint');
+        }
+
+        $page = o(...json_decode($response, true));
+
+        if (isset($page->error)) {
+            error(RuntimeException::class, 'Spotify recently played request failed ('.$page->error->message.')');
+        }
+
+        return $page;
     }
 
     /**
