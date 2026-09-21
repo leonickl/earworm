@@ -1,0 +1,7 @@
+<h1>Settings</h1>
+
+{{ if: $spotifyConnected }}
+    <a class="btn" href="{{ route('spotify-disconnect') }}">Disconnect Spotify</a>
+{{ else: }}
+    <a class="btn" href="{{ route('spotify-connect') }}">Connect Spotify</a>
+{{ if; }}

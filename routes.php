@@ -3,6 +3,8 @@
 use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
+use App\Controllers\SettingsController;
+use App\Controllers\SpotifyApiController;
 use PXP\Auth\Controllers\LoginController;
 use PXP\Auth\Controllers\VerificationController;
 use PXP\Auth\Middleware\InteractiveAuth;
@@ -23,8 +25,19 @@ Route::group(
     Route::get('/top/tracks-on-repeat')->do(RankingController::class, 'topTracksOnRepeat')
         ->name('top.tracks.on.repeat'),
 
+    Route::get('/settings')->do(SettingsController::class, 'index')
+        ->name('settings'),
+
     Route::get('/import')->do(ImportController::class, 'form'),
     Route::post('/import')->do(ImportController::class, 'store'),
+
+    Route::get('/spotify-callback')->do(SpotifyApiController::class, 'callback')
+        ->name('spotify-redirect'),
+
+    Route::get('/spotify/connect')->do(SpotifyApiController::class, 'connect')
+        ->name('spotify-connect'),
+    Route::get('/spotify/disconnect')->do(SpotifyApiController::class, 'disconnect')
+        ->name('spotify-disconnect'),
 )
     ->middleware(InteractiveAuth::class)
     ->middleware(VerifiedEmail::class);

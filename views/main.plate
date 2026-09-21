@@ -3,6 +3,7 @@
 <div class="column">
     {{ if: auth() }}
         <a class="btn" href="{{ route('top') }}">Top</a>
+        <a class="btn" href="{{ route('settings') }}">Settings</a>
         <a class="btn" href="{{ route('logout') }}">Logout</a>
     {{ else: }}
         <a class="btn" href="{{ route('login') }}">Login</a>

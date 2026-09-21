@@ -34,4 +34,8 @@ return [
     'resolver' => [
         Identity::class => User::class,
     ],
+
+    'spotify-client-id' => env('SPOTIFY_CLIENT_ID'),
+    'spotify-client-secret' => env('SPOTIFY_CLIENT_SECRET'),
+    'spotify-redirect-url' => env('SPOTIFY_REDIRECT_URL')
 ];
