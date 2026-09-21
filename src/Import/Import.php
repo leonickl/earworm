@@ -15,6 +15,8 @@ abstract class Import
         $items = $this->process();
         $stack = [];
 
+        $before = static::model()::count();
+
         $total = count($items);
         $counter = 0;
 
@@ -26,17 +28,19 @@ abstract class Import
                 static::model()::insertOrIgnoreMany(...$stack);
                 $stack = [];
 
-                yield "inserted $counter/$total\n";
+                $after = static::model()::count();
+                $diff = $after - $before;
+                $before = $after;
 
-                continue;
+                yield obj(diff: $diff, counter: $counter, total: $total);
             }
         }
     }
 
     public function persistAll(int $batchSize = 1000)
     {
-        foreach ($this->persistPart($batchSize) as $message) {
-            echo $message;
+        foreach ($this->persistPart($batchSize) as $info) {
+            echo "inserted $info->diff ($info->counter/$info->total)\n";
         }
     }
 }
