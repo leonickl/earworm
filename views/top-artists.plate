@@ -1,6 +1,4 @@
-<div>
-    <h1 class="m-0">Top Artists</h1>
-</div>
+{{ plug: 'head', title: 'Top Artists' }}
 
 {{ plug: 'top-settings',
     types: $types, type: $type,

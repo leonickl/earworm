@@ -1,4 +1,4 @@
-<h1>Settings</h1>
+{{ plug: 'head', title: 'Settings' }}
 
 <div class="column">
 

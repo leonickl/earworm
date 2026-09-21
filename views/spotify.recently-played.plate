@@ -1,4 +1,4 @@
-<h1>Recently Played</h1>
+{{ plug: 'head', title: 'Recently Played' }}
 
 <div class="overflow-x-auto">
     <table class="styled w-full">

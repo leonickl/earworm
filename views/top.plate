@@ -1,4 +1,4 @@
-<h1>Top</h1>
+{{ plug: 'head', title: 'Top' }}
 
 <div class="column">
     <a class="btn" href="{{ route('top.tracks') }}">Tracks</a>

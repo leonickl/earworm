@@ -1,0 +1,7 @@
+<div class="row-2 between items-center mb">
+    <h1 class="m-0">{{ $title }}</h1>
+
+    <div>
+        <a class="btn secondary" href="/">Home</a>
+    </div>
+</div>
