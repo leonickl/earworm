@@ -3,6 +3,7 @@
 use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
+use App\Controllers\PlayController;
 use App\Controllers\TimelineController;
 use App\Controllers\SettingsController;
 use App\Controllers\SpotifyApiController;
@@ -28,6 +29,9 @@ Route::group(
 
     Route::get('/timeline')->do(TimelineController::class, 'index')
         ->name('timeline'),
+
+    Route::get('/sources/{source}/history/{play}/track')->do(PlayController::class, 'track')
+        ->name('track'),
 
     Route::get('/settings')->do(SettingsController::class, 'index')
         ->name('settings'),

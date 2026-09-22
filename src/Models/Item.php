@@ -5,6 +5,8 @@ namespace App\Models;
 use PXP\Data\Model;
 
 /**
+ * @property-read string $source
+ * @property-read int $id
  * @property-read string $time
  * @property-read int $duration
  * @property-read string $title

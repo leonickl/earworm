@@ -54,16 +54,22 @@ $db->create('spotify_aliases', [
 ]);
 
 $db->sql(<<<'SQL'
-    create view if not exists history (time, duration, title, artist, created_at, modified_at, deleted_at)
-    as
+    create view if not exists history (
+        source, id, time, duration, title, artist,
+        created_at, modified_at, deleted_at
+    ) as
     select * from (
         -- navidrome history as it is
-        select time, duration, title, artist, created_at, modified_at, deleted_at from history_navidrome
+        select 'navidrome' as source, id,
+            time, duration, title, artist,
+            created_at, modified_at, deleted_at
+        from history_navidrome
 
         union
 
         -- extended spotify history considering aliases
-        select hist.time, hist.duration,
+        select 'spotify_extended' as source, hist.id,
+            hist.time, hist.duration,
             coalesce(ali.local_title, hist.title) as title,
             coalesce(ali.local_artist, hist.artist) as artist,
             hist.created_at, hist.modified_at, hist.deleted_at
@@ -75,7 +81,8 @@ $db->sql(<<<'SQL'
 
         -- spotify api history considering aliases and skip
         -- those already in extended history table
-        select hist.time, hist.duration,
+        select 'spotify' as source, hist.id,
+            hist.time, hist.duration,
             coalesce(ali.local_title, hist.title) as title,
             coalesce(ali.local_artist, hist.artist) as artist,
             hist.created_at, hist.modified_at, hist.deleted_at

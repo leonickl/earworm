@@ -1,0 +1,1 @@
+{{ plug: 'head', title: "$track->title – $track->artist" }}

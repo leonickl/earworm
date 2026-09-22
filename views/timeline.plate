@@ -24,7 +24,7 @@
 
                 <tr>
                     <td style="color: var(--text-light); opacity: .4">#{{ $offset + $i }}</td>
-                    <td>{{ $play->title }}</td>
+                    <td><a href="{{ route('track', source: $play->source, play: $play->id) }}">{{ $play->title }}</a></td>
                     <td>{{ $play->artist }}</td>
                     <td class="text-right">{{ $previous_date === $date
                         ? date('H:i', strtotime($play->time))

@@ -17,7 +17,7 @@ class TimelineController extends Controller
         return view('timeline', [
             'length' => $data->length,
             'offset' => $data->offset,
-            'plays' => Item::select('time', 'title', 'artist')
+            'plays' => Item::select('source', 'id', 'time', 'title', 'artist')
                 ->order('time', desc: true)->limit($data->length, offset: $data->offset)
                 ->get(),
         ]);
