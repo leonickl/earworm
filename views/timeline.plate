@@ -1,0 +1,38 @@
+{{ plug: 'head', title: 'Timeline' }}
+
+<div class="row mb">
+    <a class="btn secondary" href="?offset={{ $offset - $length }}">Future</a>
+    <a class="btn secondary" href="?offset={{ $offset + $length }}">Past</a>
+</div>
+
+<div class="overflow-x-auto w-40">
+    <table class="styled w-full">
+        <thead>
+            <tr>
+                <th style="width: 5%"></th>
+                <th style="width: 45%">Title</th>
+                <th style="width: 30%">Artist</th>
+                <th class="text-right">Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{ php: $previous_date = null }}
+
+            {{ each: $plays as $i => $play }}
+                {{ php: $date = date('Y-m-d', strtotime($play->time)) }}
+
+                <tr>
+                    <td style="color: var(--text-light); opacity: .4">#{{ $offset + $i }}</td>
+                    <td>{{ $play->title }}</td>
+                    <td>{{ $play->artist }}</td>
+                    <td class="text-right">{{ $previous_date === $date
+                        ? date('H:i', strtotime($play->time))
+                        : date('Y-m-d H:i', strtotime($play->time)) }}</td>
+                </tr>
+
+                {{ php: $previous_date = $date }}
+            {{ each; }}
+        </tbody>
+    </table>
+</div>

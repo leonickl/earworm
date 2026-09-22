@@ -3,6 +3,7 @@
 use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
+use App\Controllers\TimelineController;
 use App\Controllers\SettingsController;
 use App\Controllers\SpotifyApiController;
 use PXP\Auth\Controllers\LoginController;
@@ -24,6 +25,9 @@ Route::group(
         ->name('top.artists'),
     Route::get('/top/tracks-on-repeat')->do(RankingController::class, 'topTracksOnRepeat')
         ->name('top.tracks.on.repeat'),
+
+    Route::get('/timeline')->do(TimelineController::class, 'index')
+        ->name('timeline'),
 
     Route::get('/settings')->do(SettingsController::class, 'index')
         ->name('settings'),

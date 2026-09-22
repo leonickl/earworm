@@ -3,8 +3,10 @@
 <div class="column">
     {{ if: auth() }}
         <a class="btn" href="{{ route('top') }}">Top</a>
-        <a class="btn" href="{{ route('settings') }}">Settings</a>
-        <a class="btn" href="{{ route('logout') }}">Logout</a>
+        <a class="btn" href="{{ route('timeline') }}">Timeline</a>
+        <a class="btn secondary" href="{{ route('settings') }}">Settings</a>
+
+        <a class="btn warn" href="{{ route('logout') }}">Logout</a>
     {{ else: }}
         <a class="btn" href="{{ route('login') }}">Login</a>
     {{ if; }}

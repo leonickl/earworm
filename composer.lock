@@ -165,16 +165,16 @@
         },
         {
             "name": "leonickl/pxp-core",
-            "version": "v5.5.0",
+            "version": "v5.6.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/leonickl/pxp-core.git",
-                "reference": "c87737d10b304f5eab616ef0892db5dd525b2483"
+                "reference": "5a353a90f08e0ff165481b54675710c62658cf24"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/leonickl/pxp-core/zipball/c87737d10b304f5eab616ef0892db5dd525b2483",
-                "reference": "c87737d10b304f5eab616ef0892db5dd525b2483",
+                "url": "https://api.github.com/repos/leonickl/pxp-core/zipball/5a353a90f08e0ff165481b54675710c62658cf24",
+                "reference": "5a353a90f08e0ff165481b54675710c62658cf24",
                 "shasum": ""
             },
             "require": {
@@ -206,9 +206,9 @@
             "description": "Core functionality for leonickl/pxp",
             "support": {
                 "issues": "https://github.com/leonickl/pxp-core/issues",
-                "source": "https://github.com/leonickl/pxp-core/tree/v5.5.0"
+                "source": "https://github.com/leonickl/pxp-core/tree/v5.6.2"
             },
-            "time": "2026-09-21T23:13:53+00:00"
+            "time": "2026-09-22T00:10:29+00:00"
         },
         {
             "name": "nesbot/carbon",
