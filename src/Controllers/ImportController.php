@@ -22,8 +22,6 @@ class ImportController extends Controller
             foreach((new $class)->persistPart(offset: $data->offset) as $info) {
                 return $info;
             }
-
-            return ['error' => 'nothing found'];
         } catch (Exception $e) {
             http_response_code(500);
 
