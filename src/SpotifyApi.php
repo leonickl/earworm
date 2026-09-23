@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\SpotifySession;
 use PXP\Ds\Obj;
 use RuntimeException;
 
@@ -24,17 +25,15 @@ class SpotifyApi
 
     public function isAuthenticated(): bool
     {
-        return session('spotify.access-token') !== null
-            && session('spotify.access-token') !== '';
+        $session = SpotifySession::current();
+
+        return $session !== null
+            && $session->access_token !== '';
     }
 
     public function destroy(): void
     {
-        session([
-            'spotify.access-token' => null,
-            'spotify.refresh-token' => null,
-            'spotify.expires-at' => null,
-        ]);
+        SpotifySession::current()?->delete();
     }
 
     /**
@@ -108,12 +107,12 @@ class SpotifyApi
             $this->refresh();
         }
 
-        return session('spotify.access-token');
+        return SpotifySession::current()->access_token ?? '';
     }
 
     public function refresh(): void
     {
-        $refreshToken = session('spotify.refresh-token');
+        $refreshToken = SpotifySession::current()?->refresh_token;
 
         if ($refreshToken === null || $refreshToken === '') {
             error(RuntimeException::class, 'Missing Spotify refresh token');
@@ -129,13 +128,13 @@ class SpotifyApi
 
     private function expired(): bool
     {
-        $expiresAt = session('spotify.expires-at');
+        $expiresAt = SpotifySession::current()?->expires_at;
 
-        if ($expiresAt === null) {
+        if ($expiresAt === null || $expiresAt === '') {
             return true;
         }
 
-        return $expiresAt <= time();
+        return (int) $expiresAt <= time();
     }
 
     /**
@@ -143,11 +142,11 @@ class SpotifyApi
      */
     private function store(Obj $tokens): void
     {
-        session([
-            'spotify.access-token' => $tokens['access_token'],
-            'spotify.refresh-token' => $tokens['refresh_token'] ?? session('spotify.refresh-token'),
-            'spotify.expires-at' => time() + (int) ($tokens['expires_in'] ?? 3600),
-        ]);
+        SpotifySession::upsert(
+            access_token: $tokens['access_token'],
+            refresh_token: $tokens['refresh_token'] ?? SpotifySession::current()?->refresh_token,
+            expires_at: time() + (int) ($tokens['expires_in'] ?? 3600),
+        );
     }
 
     /**

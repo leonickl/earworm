@@ -118,3 +118,9 @@ $db->create('verification_link', [
 $db->create('blacklist_artists', [
     'artist' => 'string not null',
 ]);
+
+$db->create('spotify_sessions', [
+    'access_token' => 'string not null',
+    'refresh_token' => 'string not null',
+    'expires_at' => 'string not null',
+]);

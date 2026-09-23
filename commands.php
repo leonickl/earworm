@@ -10,15 +10,7 @@ Command::new('import:spotify-extended', function () {
     new SpotifyExtended()->persistAll();
 });
 
-Command::new('import:spotify', function (?string $session_id = null) {
-    if ($session_id === null) {
-        exit("pass the session id (find it in the app settings)\n");
-    }
-
-    session_abort();
-    session_id($session_id);
-    session_start();
-
+Command::new('import:spotify', function () {
     new Spotify()->persistAll();
 });
 
