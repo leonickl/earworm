@@ -3,6 +3,7 @@
 namespace App\Import;
 
 use PXP\Ds\Vector;
+use PXP\Lib\Log;
 
 abstract class Import
 {
@@ -40,7 +41,11 @@ abstract class Import
     public function persistAll(int $batchSize = 1000)
     {
         foreach ($this->persistPart($batchSize) as $info) {
-            echo "inserted $info->diff ($info->counter/$info->total)\n";
+            $message = "inserted $info->diff ($info->counter/$info->total)";
+            $class = static::class;
+
+            echo $message, "\n";
+            Log::log("$message in $class");
         }
     }
 }
