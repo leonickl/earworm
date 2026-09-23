@@ -79,11 +79,20 @@
                     return
                 }
 
+                if (info.error) {
+                    throw new Error(info.error)
+                }
+
                 console.log(info)
                 notify(`inserted ${info.diff} (${info.counter}/${info.total})`, 'info')
                 importFrom(source, offset + 1)
             })
-            .catch(console.error)
+            .catch(error => {
+                console.error(error)
+                notify(error, 'warn')
+                buttonAbort.classList.add('hidden')
+                importRunning = false
+            })
     }
 </script>
 

@@ -4,7 +4,7 @@ namespace App;
 
 use App\Models\SpotifySession;
 use PXP\Ds\Obj;
-use RuntimeException;
+use Exception;
 
 class SpotifyApi
 {
@@ -44,11 +44,11 @@ class SpotifyApi
     public function callback(array $query): void
     {
         if (isset($query['error'])) {
-            error(RuntimeException::class, 'Spotify authorization failed ('.$query['error'].')');
+            error(Exception::class, 'Spotify authorization failed ('.$query['error'].')');
         }
 
         if (! isset($query['code'])) {
-            error(RuntimeException::class, 'Spotify authorization code missing');
+            error(Exception::class, 'Spotify authorization code missing');
         }
 
         $tokens = $this->tokenRequest([
@@ -68,7 +68,7 @@ class SpotifyApi
     public function recentlyPlayed(?int $limit = null): Obj
     {
         if (! $this->isAuthenticated()) {
-            error(RuntimeException::class, 'Spotify not connected');
+            error(Exception::class, 'Spotify not connected');
         }
 
         $context = stream_context_create([
@@ -86,13 +86,13 @@ class SpotifyApi
         $response = file_get_contents(self::RECENTLY_PLAYED_URL.'?'.http_build_query($params), false, $context);
 
         if ($response === false) {
-            error(RuntimeException::class, 'Unable to reach the Spotify recently played endpoint');
+            error(Exception::class, 'Unable to reach the Spotify recently played endpoint');
         }
 
         $page = o(...json_decode($response, true));
 
         if (isset($page->error)) {
-            error(RuntimeException::class, 'Spotify recently played request failed ('.$page->error->message.')');
+            error(Exception::class, 'Spotify recently played request failed ('.$page->error->message.')');
         }
 
         return $page;
@@ -115,7 +115,7 @@ class SpotifyApi
         $refreshToken = SpotifySession::current()?->refresh_token;
 
         if ($refreshToken === null || $refreshToken === '') {
-            error(RuntimeException::class, 'Missing Spotify refresh token');
+            error(Exception::class, 'Missing Spotify refresh token');
         }
 
         $tokens = $this->tokenRequest([
@@ -170,13 +170,13 @@ class SpotifyApi
         $response = file_get_contents(self::TOKEN_URL, false, $context);
 
         if ($response === false) {
-            error(RuntimeException::class, 'Unable to reach the Spotify token endpoint');
+            error(Exception::class, 'Unable to reach the Spotify token endpoint');
         }
 
         $tokens = o(...json_decode($response, true));
 
         if (! $tokens->access_token) {
-            error(RuntimeException::class, 'Spotify token request failed ('.$tokens->error_description.')');
+            error(Exception::class, 'Spotify token request failed ('.$tokens->error_description.')');
         }
 
         return $tokens;
