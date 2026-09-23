@@ -23,7 +23,7 @@
                 {{ php: $date = date('Y-m-d', strtotime($play->time)) }}
 
                 <tr>
-                    <td style="color: var(--text-light); opacity: .4">#{{ $offset + $i }}</td>
+                    <td style="color: var(--text-light); opacity: .4">#{{ $offset + $i + 1 }}</td>
                     <td><a href="{{ route('track', source: $play->source, play: $play->id) }}">{{ $play->title }}</a></td>
                     <td>{{ $play->artist }}</td>
                     <td class="text-right">{{ $previous_date === $date
