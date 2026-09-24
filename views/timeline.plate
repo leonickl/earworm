@@ -5,7 +5,7 @@
     <a class="btn secondary" href="?offset={{ $offset + $length }}">Past</a>
 </div>
 
-<div class="overflow-x-auto w-40">
+<div class="overflow-x-auto">
     <table class="styled w-full">
         <thead>
             <tr>
@@ -23,10 +23,10 @@
                 {{ php: $date = date('Y-m-d', strtotime($play->time)) }}
 
                 <tr>
-                    <td style="color: var(--text-light); opacity: .4">#{{ $offset + $i + 1 }}</td>
-                    <td><a href="{{ route('track', source: $play->source, play: $play->id) }}">{{ $play->title }}</a></td>
-                    <td>{{ $play->artist }}</td>
-                    <td class="text-right">{{ $previous_date === $date
+                    <td class="td-rank" style="opacity: .4">{{ $offset + $i + 1 }}</td>
+                    <td class="td-title"><a href="{{ route('track', source: $play->source, play: $play->id) }}">{{ $play->title }}</a></td>
+                    <td class="td-artist text-light">{{ $play->artist }}</td>
+                    <td class="td-meta text-right">{{ $previous_date === $date
                         ? date('H:i', strtotime($play->time))
                         : date('Y-m-d H:i', strtotime($play->time)) }}</td>
                 </tr>
