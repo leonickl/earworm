@@ -19,7 +19,9 @@ class TracksOnRepeat extends Ranking
                     artist,
                     strftime('%Y-%m', time) as month,
                     sum(duration) as total_duration,
-                    count(*) as total_count
+                    count(*) as total_count,
+                    source,
+                    id as play
                 from history
                 group by title collate nocase, artist, month
             ),
@@ -28,12 +30,12 @@ class TracksOnRepeat extends Ranking
                 from monthly_tops
             ),
             top_k as (
-                select month, title, artist, rn
+                select month, title, artist, rn, source, play
                 from ranked
                 where rn <= 5
             )
 
-            select top_k.title, top_k.artist, totals.total_duration, totals.total_count, count(*) as repeatcount
+            select top_k.title, top_k.artist, totals.total_duration, totals.total_count, count(*) as repeatcount, source, play
             from top_k
             left join (
                     select title, artist, sum(duration) as total_duration, count(*) as total_count
@@ -57,6 +59,8 @@ class TracksOnRepeat extends Ranking
             total_duration: round($record->total_duration / 1000 / 60 / 60, precision: 1).' h',
             total_count: $record->total_count.'×',
             repeatcount: $record->repeatcount,
+            source: $record->source,
+            play: $record->play,
         );
     }
 }

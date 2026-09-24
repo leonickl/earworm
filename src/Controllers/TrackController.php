@@ -7,11 +7,11 @@ use PXP\Exceptions\ModelNotFoundException;
 use App\Track;
 use App\Models\Item;
 
-class PlayController extends Controller
+class TrackController extends Controller
 {
     public function track(string $source, int $play)
     {
-        $track = Track::find($source, $play);
+        $track = Track::findByPlay($source, $play);
 
         if ($track === null) {
             throw new ModelNotFoundException("history item '$source.$play'");

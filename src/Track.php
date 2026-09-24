@@ -10,7 +10,7 @@ readonly class Track
 {
     private function __construct(public string $title, public string $artist) {}
 
-    public static function find(string $source, int $play): ?self
+    public static function findByPlay(string $source, int $play): ?self
     {
         $track = Item::select('title', 'artist')
             ->where('source', '=', $source)
@@ -19,6 +19,11 @@ readonly class Track
             ->first();
 
         return new self($track->title, $track->artist);
+    }
+
+    public static function fromTitleAndArtist(string $title, string $artist)
+    {
+        return new self($title, $artist);
     }
 
     private function plays(): Select
@@ -31,7 +36,7 @@ readonly class Track
     public function firstPlay(): Item
     {
         return $this->plays()
-            ->order('time', desc: true)
+            ->order('time')
             ->limit(1)
             ->get()
             ->first();
@@ -40,7 +45,7 @@ readonly class Track
     public function latestPlay(): Item
     {
         return $this->plays()
-            ->order('time')
+            ->order('time', desc: true)
             ->limit(1)
             ->get()
             ->first();
