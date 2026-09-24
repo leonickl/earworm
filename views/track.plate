@@ -4,8 +4,8 @@
 <h3 class="text-light" style="margin-bottom: 2rem">{{ $track->artist }}</h3>
 
 <div class="stats">
-    <div>{{ $formatPlay($track->firstPlay()) }}</div>
-    <div>{{ $formatPlay($track->latestPlay()) }}</div>
+    <div><b>First</b> – {{ $formatPlay($track->firstPlay()) }}</div>
+    <div><b>Latest</b> – {{ $formatPlay($track->latestPlay()) }}</div>
     <div>{{ $formatDuration($track->duration()) }}</div>
     <div>{{ $formatCount($track->count()) }}</div>
 </div>
@@ -31,7 +31,7 @@
         border-radius: 1rem;
         flex-grow: 1;
         text-align: center;
-        text-overflow: ellipsis;
         overflow-x: hidden;
+        text-wrap: wrap;
     }
 </style>
