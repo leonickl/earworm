@@ -4,6 +4,10 @@
  */
 
 @media (max-width: 768px) {
+    main {
+        width: 100%;
+    }
+
     /**
      * Filter Forms
      * Wrap the filter controls instead of overflowing horizontally.
