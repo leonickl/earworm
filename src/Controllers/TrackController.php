@@ -2,10 +2,10 @@
 
 namespace App\Controllers;
 
-use PXP\Http\Controllers\Controller;
-use PXP\Exceptions\ModelNotFoundException;
-use App\Track;
 use App\Models\Item;
+use App\Track;
+use PXP\Exceptions\ModelNotFoundException;
+use PXP\Http\Controllers\Controller;
 
 class TrackController extends Controller
 {
@@ -37,7 +37,7 @@ class TrackController extends Controller
         $formatPlay = fn (Item $play) => $formatDayOfWeek(date('N', strtotime($play->time))).', '.date('d. M Y', strtotime($play->time))
             .' at '.date('H:i', strtotime($play->time))
             .' on '.$formatSource($play->source);
-    
+
         $formatDuration = fn (int $duration) => round($duration / 1000 / 60 / 60, precision: 1).' h';
 
         $formatCount = fn (int $count) => $count.'×';

@@ -2,8 +2,8 @@
 
 namespace App\Controllers;
 
-use PXP\Http\Controllers\Controller;
 use App\Models\Item;
+use PXP\Http\Controllers\Controller;
 
 class TimelineController extends Controller
 {

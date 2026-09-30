@@ -2,8 +2,8 @@
 
 namespace App;
 
-use PXP\Lib\Log;
 use PXP\Data\DB;
+use PXP\Lib\Log;
 
 class LocalFiles
 {

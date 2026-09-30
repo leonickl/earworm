@@ -3,10 +3,10 @@
 use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
-use App\Controllers\TrackController;
-use App\Controllers\TimelineController;
 use App\Controllers\SettingsController;
 use App\Controllers\SpotifyApiController;
+use App\Controllers\TimelineController;
+use App\Controllers\TrackController;
 use PXP\Auth\Controllers\LoginController;
 use PXP\Auth\Controllers\VerificationController;
 use PXP\Auth\Middleware\InteractiveAuth;

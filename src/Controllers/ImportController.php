@@ -5,8 +5,8 @@ namespace App\Controllers;
 use App\Import\Navidrome;
 use App\Import\Spotify;
 use App\Import\SpotifyExtended;
-use PXP\Http\Controllers\Controller;
 use Exception;
+use PXP\Http\Controllers\Controller;
 
 class ImportController extends Controller
 {
@@ -19,7 +19,7 @@ class ImportController extends Controller
         header('Content-Type: application/json');
 
         try {
-            foreach((new $class)->persistPart(offset: $data->offset) as $info) {
+            foreach ((new $class)->persistPart(offset: $data->offset) as $info) {
                 return $info;
             }
         } catch (Exception $e) {

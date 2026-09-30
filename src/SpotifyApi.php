@@ -3,8 +3,8 @@
 namespace App;
 
 use App\Models\SpotifySession;
-use PXP\Ds\Obj;
 use Exception;
+use PXP\Ds\Obj;
 
 class SpotifyApi
 {

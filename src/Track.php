@@ -3,8 +3,8 @@
 namespace App;
 
 use App\Models\Item;
-use PXP\Data\Query\Select;
 use PXP\Data\DB;
+use PXP\Data\Query\Select;
 
 readonly class Track
 {

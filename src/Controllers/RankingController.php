@@ -10,7 +10,6 @@ use App\Ranking\Tracks;
 use App\Ranking\TracksOnRepeat;
 use App\Ranking\Type;
 use PXP\Http\Controllers\Controller;
-use App\Track;
 
 class RankingController extends Controller
 {
