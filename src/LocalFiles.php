@@ -12,7 +12,7 @@ class LocalFiles
         $found = DB::init(config('navidrome-database-file'))
             ->select(
                 'select path, title, artist from media_file '
-                    .'where title collate nocase = ? and artist = ?',
+                    .'where title collate nocase = ? and artist collate nocase = ?',
                 [$title, $artist],
             );
 

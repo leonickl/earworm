@@ -23,7 +23,7 @@ class TracksOnRepeat extends Ranking
                     source,
                     id as play
                 from history
-                group by title collate nocase, artist, month
+                group by title collate nocase, artist collate nocase, month
             ),
             ranked as (
                 select *, rank() over (partition by month order by $order_by desc) as rn
@@ -39,10 +39,10 @@ class TracksOnRepeat extends Ranking
             from top_k
             left join (
                     select title, artist, sum(duration) as total_duration, count(*) as total_count
-                    from history group by title collate nocase, artist
+                    from history group by title collate nocase, artist collate nocase
                 ) as totals
-                on top_k.title collate nocase = totals.title and top_k.artist = totals.artist
-            group by top_k.title collate nocase, top_k.artist
+                on top_k.title collate nocase = totals.title and top_k.artist collate nocase = totals.artist
+            group by top_k.title collate nocase, top_k.artist collate nocase
             order by repeatcount desc
             limit ?
         SQL;

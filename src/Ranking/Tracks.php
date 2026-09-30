@@ -9,10 +9,10 @@ class Tracks extends Ranking
     {
         return match ($this->criterion) {
             Criterion::DURATION => ['select title, artist, sum(duration) as total, source, id as play '.
-                'from history '.$this->timeliness().' group by title, artist collate nocase '.
+                'from history '.$this->timeliness().' group by title collate nocase, artist collate nocase '.
                 'order by total desc limit ?', [$limit]],
             Criterion::COUNT => ['select title, artist, count(*) as total '.
-                'from history '.$this->timeliness().' group by title, artist collate nocase '.
+                'from history '.$this->timeliness().' group by title collate nocase, artist collate nocase '.
                 'order by total desc limit ?', [$limit]],
         };
     }
