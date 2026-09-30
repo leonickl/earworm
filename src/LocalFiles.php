@@ -3,30 +3,27 @@
 namespace App;
 
 use PXP\Lib\Log;
+use PXP\Data\DB;
 
 class LocalFiles
 {
     public function exists(string $title, string $artist): ?string
     {
-        $dir = config('local-music-directory');
-        $filename = preg_quote("$title - $artist.", '/');
+        $found = DB::init(config('navidrome-database-file'))
+            ->select(
+                'select path, title, artist from media_file '
+                    .'where title collate nocase = ? and artist = ?',
+                [$title, $artist],
+            );
 
-        $found = preg_grep("/$filename*/i", glob("$dir/*.*"));
-
-        if ($found === false) {
-            Log::log("invalid filename or so for '$title - $artist'");
-
+        if ($found->count() === 0) {
             return null;
         }
 
-        if (count($found) === 0) {
-            return null;
-        }
-
-        if (count($found) > 1) {
+        if ($found->count() > 1) {
             Log::log("multiple results for '$dir/$title - $artist.*'");
         }
 
-        return str_replace("$dir/", '', array_first($found));
+        return $found->first()->path;
     }
 }
