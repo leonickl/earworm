@@ -20,7 +20,7 @@
             {{ php: $previous_date = null }}
 
             {{ each: $plays as $i => $play }}
-                {{ php: $date = date('Y-m-d', strtotime($play->time)) }}
+                {{ php: $date = $play->time()->format('Y-m-d') }}
 
                 <tr>
                     <td class="td-rank" style="opacity: .4">{{ $offset + $i + 1 }}</td>
@@ -28,9 +28,9 @@
                         <a href="{{ route('track', source: $play->source, play: $play->id) }}">{{ $play->title }}</a>
                     </td>
                     <td class="td-artist text-light">{{ $play->artist }}</td>
-                    <td class="td-meta text-right">{{ $previous_date === $date
-                        ? date('H:i', strtotime($play->time))
-                        : date('Y-m-d H:i', strtotime($play->time)) }}</td>
+                    <td class="td-meta text-right">
+                        {{ $play->time()->format($previous_date === $date ? 'H:i' : 'Y-m-d H:i') }}
+                    </td>
                 </tr>
 
                 {{ php: $previous_date = $date }}

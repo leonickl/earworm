@@ -23,7 +23,6 @@ return [
     ],
 
     'spotify-history-directory' => env('SPOTIFY_HISTORY_DIRECTORY'),
-    'local-music-directory' => env('LOCAL_MUSIC_DIRECTORY'),
     'navidrome-database-file' => env('NAVIDROME_DATATBASE_FILE'),
     'navidrome-user-id' => env('NAVIDROME_USER_ID'),
 
@@ -38,4 +37,6 @@ return [
     'spotify-client-id' => env('SPOTIFY_CLIENT_ID'),
     'spotify-client-secret' => env('SPOTIFY_CLIENT_SECRET'),
     'spotify-redirect-url' => env('SPOTIFY_REDIRECT_URL'),
+
+    'timezone' => new DateTimeZone(env('TIMEZONE', 'Europe/Berlin')),
 ];

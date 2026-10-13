@@ -4,6 +4,7 @@ namespace App\Ranking;
 
 use PXP\Data\DB;
 use PXP\Ds\Vector;
+use DateTime;
 
 abstract class Ranking
 {
@@ -19,7 +20,9 @@ abstract class Ranking
 
     protected function timeliness(): string
     {
-        return $this->type->timeliness($this->time ?? date('Y-m')) ?? '';
+        return $this->type->timeliness(
+            $this->time ?? new DateTime('now', config('timezone'))->format('Y-m'),
+        ) ?? '';
     }
 
     protected function mutate(int $total): string

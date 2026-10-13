@@ -34,8 +34,9 @@ class TrackController extends Controller
             7 => 'Sun',
         };
 
-        $formatPlay = fn (Item $play) => $formatDayOfWeek(date('N', strtotime($play->time))).', '.date('d. M Y', strtotime($play->time))
-            .' at '.date('H:i', strtotime($play->time))
+        $formatPlay = fn (Item $play) => $formatDayOfWeek($play->time()->format('N'))
+            .', '.$play->time()->format('d. M Y')
+            .' at '.$play->time()->format('H:i')
             .' on '.$formatSource($play->source);
 
         $formatDuration = fn (int $duration) => round($duration / 1000 / 60 / 60, precision: 1).' h';
