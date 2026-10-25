@@ -7,6 +7,7 @@
     <button class="btn" id="import-spotify-extended">Import Spotify Extended</button>
     <button class="btn" id="import-spotify">Import Spotify</button>
     <button class="btn" id="import-navidrome">Import Navidrome</button>
+    <button class="btn" id="import-wavio">Import Wavio</button>
 
     <button class="btn warn hidden" id="abort-import">Abort Import</button>
 
@@ -35,6 +36,10 @@
 
     document.querySelector('#import-navidrome').addEventListener('click', () => {
         importFrom('navidrome')
+    })
+
+    document.querySelector('#import-wavio').addEventListener('click', () => {
+        importFrom('wavio')
     })
 
     buttonAbort.addEventListener('click', () => {

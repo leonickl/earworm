@@ -39,6 +39,7 @@ Route::group(
     Route::post('/import/spotify-extended')->do(ImportController::class, 'spotifyExtended'),
     Route::post('/import/spotify')->do(ImportController::class, 'spotify'),
     Route::post('/import/navidrome')->do(ImportController::class, 'navidrome'),
+    Route::post('/import/wavio')->do(ImportController::class, 'wavio'),
 
     Route::get('/spotify-callback')->do(SpotifyApiController::class, 'callback')
         ->name('spotify-redirect'),

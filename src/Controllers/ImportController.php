@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Import\Navidrome;
 use App\Import\Spotify;
+use App\Import\Wavio;
 use App\Import\SpotifyExtended;
 use Exception;
 use PXP\Http\Controllers\Controller;
@@ -42,5 +43,10 @@ class ImportController extends Controller
     public function navidrome()
     {
         return $this->import(Navidrome::class);
+    }
+
+    public function wavio()
+    {
+        return $this->import(Wavio::class);
     }
 }
