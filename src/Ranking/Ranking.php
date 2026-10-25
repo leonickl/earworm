@@ -2,9 +2,9 @@
 
 namespace App\Ranking;
 
+use DateTime;
 use PXP\Data\DB;
 use PXP\Ds\Vector;
-use DateTime;
 
 abstract class Ranking
 {

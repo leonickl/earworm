@@ -5,8 +5,6 @@ namespace App\Ranking;
 use App\Ranking\Time\Month;
 use App\Ranking\Time\Year;
 use PXP\Ds\Vector;
-use DateTime;
-use DateTimeZone;
 
 enum Type: string
 {
@@ -43,7 +41,7 @@ enum Type: string
 
             return "where time >= '$threshold'";
         }
-        
+
         $pattern = match ($this) {
             self::YEARLY => Year::fromString($time)->pattern(),
             self::MONTHLY => Month::fromString($time)->pattern(),

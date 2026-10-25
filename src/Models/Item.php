@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use PXP\Data\Model;
 use DateTime;
+use PXP\Data\Model;
 
 /**
  * @property-read string $source

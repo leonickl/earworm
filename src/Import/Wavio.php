@@ -3,13 +3,14 @@
 namespace App\Import;
 
 use App\Models\WavioItem;
+use Carbon\Carbon;
 use PXP\Data\DB;
 use PXP\Ds\Vector;
-use Carbon\Carbon;
 
 class Wavio extends Import
 {
     private string $dir;
+
     private DB $navidromeDB;
 
     public function __construct()
@@ -71,7 +72,7 @@ class Wavio extends Import
                             time: date("Y-m-d\TH:i:s\Z", $item->playedAt / 1000),
                             title: $item->title,
                             artist: $item->artist,
-                            duration: (int)($info[0]->duration * 1000),
+                            duration: (int) ($info[0]->duration * 1000),
                         );
                     });
             })
