@@ -113,7 +113,7 @@ class Wavio extends Import
     {
         return $this->items()
             ->map(fn ($item) => WavioItem::new(
-                time: date("Y-m-d\TH:i:s\Z", $item->playedAt / 1000),
+                time: $item->time,
                 duration: $item->duration,
                 title: $item->title,
                 artist: $item->artist,
