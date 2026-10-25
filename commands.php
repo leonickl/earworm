@@ -3,6 +3,7 @@
 use App\Import\Navidrome;
 use App\Import\Spotify;
 use App\Import\SpotifyExtended;
+use App\Import\Wavio;
 use App\Ranking;
 use PXP\Console\Command;
 
@@ -16,6 +17,10 @@ Command::new('import:spotify', function () {
 
 Command::new('import:navidrome', function () {
     new Navidrome()->persistAll();
+});
+
+Command::new('import:wavio', function () {
+    new Wavio()->persistAll();
 });
 
 Command::new('top:tracks', function (?string $criterion = null) {

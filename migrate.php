@@ -46,6 +46,19 @@ $db->sql(<<<'SQL'
     history_navidrome(time, title, artist)
 SQL);
 
+$db->create('history_wavio', [
+    'time' => 'string not null',
+    'duration' => 'int not null',
+    'title' => 'string not null',
+    'artist' => 'string not null',
+]);
+
+$db->sql(<<<'SQL'
+    create unique index if not exists
+    unique_history_wavio on
+    history_wavio(time, title, artist)
+SQL);
+
 $db->create('spotify_aliases', [
     'spotify_title' => 'string not null',
     'spotify_artist' => 'string not null',
@@ -64,6 +77,14 @@ $db->sql(<<<'SQL'
             time, duration, title, artist,
             created_at, modified_at, deleted_at
         from history_navidrome
+
+        union
+
+        -- wavio history as it is
+        select 'wavio' as source, id,
+            time, duration, title, artist,
+            created_at, modified_at, deleted_at
+        from history_wavio
 
         union
 

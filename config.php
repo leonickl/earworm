@@ -38,5 +38,7 @@ return [
     'spotify-client-secret' => env('SPOTIFY_CLIENT_SECRET'),
     'spotify-redirect-url' => env('SPOTIFY_REDIRECT_URL'),
 
+    'wavio-export-dir' => env('WAVIO_EXPORT_DIR'),
+
     'timezone' => new DateTimeZone(env('TIMEZONE', 'Europe/Berlin')),
 ];
