@@ -99,16 +99,13 @@ class Wavio extends Import
                     })->count() === 0;
             });
 
-        echo v(...$playHistory, ...$activity)
+        return v(...$playHistory, ...$activity)
             ->map(function ($item) {
                 $item->title = substr($item->title, 0, 50);
 
                 return $item;
             })
-            ->sort(fn ($one, $other) => $one->time <=> $other->time)
-            ->table();
-
-        exit;
+            ->sort(fn ($one, $other) => $one->time <=> $other->time);
     }
 
     #[\Override]
