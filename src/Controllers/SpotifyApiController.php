@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\SpotifyApi;
+use App\Services\SpotifyApiService;
 use PXP\Http\Controllers\Controller;
 use PXP\Http\Response\Redirect;
 use PXP\Http\Response\View;
@@ -51,8 +51,8 @@ class SpotifyApiController extends Controller
         ]);
     }
 
-    private function api(): SpotifyApi
+    private function api(): SpotifyApiService
     {
-        return new SpotifyApi;
+        return new SpotifyApiService;
     }
 }

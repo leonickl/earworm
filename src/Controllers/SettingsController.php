@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\SpotifyApi;
+use App\Services\SpotifyApiService;
 use PXP\Http\Controllers\Controller;
 
 class SettingsController extends Controller
@@ -10,7 +10,7 @@ class SettingsController extends Controller
     public function index()
     {
         return view('settings', [
-            'spotify_connected' => (new SpotifyApi)->isAuthenticated(),
+            'spotify_connected' => (new SpotifyApiService)->isAuthenticated(),
         ]);
     }
 }

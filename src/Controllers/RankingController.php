@@ -2,7 +2,7 @@
 
 namespace App\Controllers;
 
-use App\LocalFiles;
+use App\Services\LocalFileService;
 use App\Ranking\Artists;
 use App\Ranking\Criterion;
 use App\Ranking\Ranking;
@@ -45,7 +45,7 @@ class RankingController extends Controller
 
             'limit' => $data->limit,
 
-            'existsLocally' => new LocalFiles()->exists(...),
+            'existsLocally' => (new LocalFileService)->exists(...),
         ]);
     }
 

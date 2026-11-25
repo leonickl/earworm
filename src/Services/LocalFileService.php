@@ -5,7 +5,7 @@ namespace App;
 use PXP\Data\DB;
 use PXP\Lib\Log;
 
-class LocalFiles
+class LocalFileService
 {
     public function exists(string $title, string $artist): ?string
     {

@@ -6,7 +6,7 @@ use App\Models\SpotifySession;
 use Exception;
 use PXP\Ds\Obj;
 
-class SpotifyApi
+class SpotifyApiService
 {
     private const SCOPES = ['user-read-recently-played'];
 
