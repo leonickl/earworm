@@ -3,7 +3,7 @@
 namespace App\Import;
 
 use App\Models\SpotifyItem;
-use App\SpotifyApi;
+use App\SpotifyApiService;
 use PXP\Ds\Vector;
 
 class Spotify extends Import
@@ -20,7 +20,7 @@ class Spotify extends Import
 
     private function items(): Vector
     {
-        $items = (new SpotifyApi)
+        $items = (new SpotifyApiService)
             ->recentlyPlayed()
             ->items;
 
