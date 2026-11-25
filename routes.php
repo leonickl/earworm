@@ -11,8 +11,12 @@ use PXP\Auth\Controllers\LoginController;
 use PXP\Auth\Controllers\VerificationController;
 use PXP\Auth\Middleware\InteractiveAuth;
 use PXP\Auth\Middleware\VerifiedEmail;
+use PXP\Auth\Middleware\RememberSession;
 use PXP\Http\Controllers\AssetController;
 use PXP\Router\Route;
+
+Route::global()
+    ->preMiddleware(RememberSession::class);
 
 Route::get('/')->do(MainController::class, 'main')
     ->name('main');
