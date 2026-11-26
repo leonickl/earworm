@@ -60,7 +60,7 @@ class SpotifyApiService
         $this->store($tokens);
     }
 
-    public function getCoverUrl(string $trackId): object
+    public function trackDetails(string $trackId): object
     {
         if (! $this->isAuthenticated()) {
             error(Exception::class, 'Spotify not connected');
