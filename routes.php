@@ -10,8 +10,8 @@ use App\Controllers\TrackController;
 use PXP\Auth\Controllers\LoginController;
 use PXP\Auth\Controllers\VerificationController;
 use PXP\Auth\Middleware\InteractiveAuth;
-use PXP\Auth\Middleware\VerifiedEmail;
 use PXP\Auth\Middleware\RememberSession;
+use PXP\Auth\Middleware\VerifiedEmail;
 use PXP\Http\Controllers\AssetController;
 use PXP\Router\Route;
 

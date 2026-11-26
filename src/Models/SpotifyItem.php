@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use PXP\Data\Model;
-use App\Services\CoverService;
 
 /**
  * @property-read string $time

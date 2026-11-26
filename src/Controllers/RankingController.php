@@ -2,13 +2,13 @@
 
 namespace App\Controllers;
 
-use App\Services\LocalFileService;
 use App\Ranking\Artists;
 use App\Ranking\Criterion;
 use App\Ranking\Ranking;
 use App\Ranking\Tracks;
 use App\Ranking\TracksOnRepeat;
 use App\Ranking\Type;
+use App\Services\LocalFileService;
 use PXP\Http\Controllers\Controller;
 
 class RankingController extends Controller
