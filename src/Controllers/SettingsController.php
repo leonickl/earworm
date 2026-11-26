@@ -11,6 +11,7 @@ class SettingsController extends Controller
     {
         return view('settings', [
             'spotify_connected' => (new SpotifyApiService)->isAuthenticated(),
+            'spotify_connected' => (new SpotifyApiService)->isAuthenticated(),
         ]);
     }
 }
