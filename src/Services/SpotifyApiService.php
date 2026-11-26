@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Services;
 
 use App\Models\SpotifySession;
 use Exception;
@@ -58,6 +58,35 @@ class SpotifyApiService
         ]);
 
         $this->store($tokens);
+    }
+
+    public function getCoverUrl(string $trackId): object
+    {
+        if (! $this->isAuthenticated()) {
+            error(Exception::class, 'Spotify not connected');
+        }
+
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'header' => 'Authorization: Bearer '.$this->accessToken(),
+                'ignore_errors' => true,
+            ],
+        ]);
+
+        $response = file_get_contents("https://api.spotify.com/v1/tracks/$trackId", false, $context);
+
+        if ($response === false) {
+            error(Exception::class, 'Unable to reach the Spotify tracks endpoint');
+        }
+
+        $page = json_decode($response);
+
+        if (isset($page->error)) {
+            error(Exception::class, 'Spotify tracks request failed ('.$page->error->message.')');
+        }
+
+        return $page;
     }
 
     /**
