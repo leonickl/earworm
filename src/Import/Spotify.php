@@ -36,6 +36,8 @@ class Spotify extends Import
                 duration: $item['track']['duration_ms'],
                 title: $item['track']['name'],
                 artist: $item['track']['artists'][0]['name'],
+                track_id: $item['track']['id'],
+                album_id: $item['track']['album']['id'],
             ));
     }
 }

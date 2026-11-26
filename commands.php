@@ -1,26 +1,23 @@
 <?php
 
-use App\Import\Navidrome;
-use App\Import\Spotify;
-use App\Import\SpotifyExtended;
-use App\Import\Wavio;
+use App\Import;
 use App\Ranking;
 use PXP\Console\Command;
 
 Command::new('import:spotify-extended', function () {
-    new SpotifyExtended()->persistAll();
+    (new Import\SpotifyExtended)->persistAll();
 });
 
 Command::new('import:spotify', function () {
-    new Spotify()->persistAll();
+    (new Import\Spotify)->persistAll();
 });
 
 Command::new('import:navidrome', function () {
-    new Navidrome()->persistAll();
+    (new Import\Navidrome)->persistAll();
 });
 
 Command::new('import:wavio', function () {
-    new Wavio()->persistAll();
+    (new Import\Wavio)->persistAll();
 });
 
 Command::new('top:tracks', function (?string $criterion = null) {

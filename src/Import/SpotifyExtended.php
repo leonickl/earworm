@@ -43,6 +43,7 @@ class SpotifyExtended extends Import
                 duration: $item->ms_played,
                 title: $item->master_metadata_track_name,
                 artist: $item->master_metadata_album_artist_name,
+                track_id: array_last(explode(':', $item->spotify_track_uri)),
                 skipped: $item->skipped,
             ));
     }
