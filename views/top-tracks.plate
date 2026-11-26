@@ -12,16 +12,21 @@
             <thead>
                 <tr>
                     <th>#</th>
+                    <th></th>
                     <th>Title</th>
                     <th>Artist</th>
                     <th class="text-center">{{ $criterion->value }}</th>
                     <th></th>
                 </tr>
             </thead>
+
             <tbody>
                 {{ each: $list as $index => $track }}
                     <tr>
                         <td class="td-rank text-light">{{ $index + 1 }}</td>
+                        <td class="td-cover">
+                            <img src="{{ route('cover', source: $track->source, play: $track->play, size: 64) }}" alt=" " class="cover" />
+                        </td>
                         <td class="td-title">
                             <a href="{{ route('track', source: $track->source, play: $track->play) }}">{{ $track->title }}</a>
                         </td>
@@ -41,3 +46,11 @@
 {{ else: }}
     <p class="text-light">No tracks found yet.</p>
 {{ if; }}
+
+<style>
+    .cover {
+        border-radius: 10px;
+        height: 50px;
+        width: 50px;
+    }
+</style>

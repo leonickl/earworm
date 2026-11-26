@@ -7,6 +7,7 @@ use App\Controllers\SettingsController;
 use App\Controllers\SpotifyApiController;
 use App\Controllers\TimelineController;
 use App\Controllers\TrackController;
+use App\Controllers\CoverController;
 use PXP\Auth\Controllers\LoginController;
 use PXP\Auth\Controllers\VerificationController;
 use PXP\Auth\Middleware\InteractiveAuth;
@@ -36,6 +37,9 @@ Route::group(
 
     Route::get('/plays/{source}/{play}/track')->do(TrackController::class, 'track')
         ->name('track'),
+
+    Route::get('/plays/{source}/{play}/cover/{size}')->do(CoverController::class, 'cover')
+        ->name('cover'),
 
     Route::get('/settings')->do(SettingsController::class, 'index')
         ->name('settings'),
