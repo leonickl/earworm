@@ -34,6 +34,16 @@ class SpotifyExtendedItem extends Model
             ->pluck('track_id');
     }
 
+    public static function findByTitleAndArtist(string $title, string $artist): ?self
+    {
+        $items = DB::init()
+            ->select('select * from history_spotify_extended '
+                .'where title collate nocase = ? and artist collate nocase = ?',
+                [$title, $artist]);
+
+        return self::map($items)->first();
+    }
+
     public function covers(): array
     {
         $covers = SpotifyCover::allForItem($this);
