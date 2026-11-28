@@ -21,7 +21,7 @@ class LocalFileService
         }
 
         if ($found->count() > 1) {
-            Log::log("multiple results for '$dir/$title - $artist.*'");
+            Log::log("multiple results for '$title - $artist.*'");
         }
 
         return $found->first()->path;
