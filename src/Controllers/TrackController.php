@@ -48,6 +48,7 @@ class TrackController extends Controller
             'formatPlay' => $formatPlay,
             'formatDuration' => $formatDuration,
             'formatCount' => $formatCount,
+            'anyPlay' => $track->firstPlay(),
         ]);
     }
 }

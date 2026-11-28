@@ -3,6 +3,10 @@
 <h2 style="margin-bottom: .4rem">{{ $track->title }}</h2>
 <h3 class="text-light" style="margin-bottom: 2rem">{{ $track->artist }}</h3>
 
+<div class="cover-wrapper mb">
+    <img src="{{ route('cover', source: $anyPlay->source, play: $anyPlay->id, size: 300) }}" alt=" " />
+</div>
+
 <div class="stats">
     <div><b>First</b> – {{ $formatPlay($track->firstPlay()) }}</div>
     <div><b>Latest</b> – {{ $formatPlay($track->latestPlay()) }}</div>
@@ -33,5 +37,15 @@
         text-align: center;
         overflow-x: hidden;
         text-wrap: wrap;
+    }
+
+    .cover-wrapper {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .cover-wrapper img {
+        border-radius: 20px;
     }
 </style>
