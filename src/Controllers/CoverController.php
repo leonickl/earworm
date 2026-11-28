@@ -29,7 +29,7 @@ class CoverController extends Controller
         );
 
         if ($spotifyItem === null) {
-            throw new Exception("no spostify extended history item for '$item->title' by '$item->artist'");
+            throw new Exception("no spotify extended history item for '$item->title' by '$item->artist'");
         }
 
         $covers = $spotifyItem->covers();
