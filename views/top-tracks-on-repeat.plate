@@ -33,7 +33,7 @@
                     <tr>
                         <td class="td-rank text-light">{{ $index + 1 }}</td>
                         <td class="td-title">
-                            <a href="{{ route('track', source: $track->source, play: $track->play) }}">{{ $track->title }}</a>
+                            <a href="{{ route('track', artist: $track->artist, title: $track->title) }}">{{ $track->title }}</a>
                         </td>
                         <td class="td-artist text-light">{{ $track->artist }}</td>
                         <td class="td-meta text-center text-bold">{{ $track->total_duration }}</td>

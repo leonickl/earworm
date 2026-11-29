@@ -3,7 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Item;
-use App\Track;
+use App\Models\TrackInfo;
 use PXP\Exceptions\ModelNotFoundException;
 use PXP\Http\Controllers\Controller;
 
@@ -11,7 +11,7 @@ class TrackController extends Controller
 {
     public function track(string $artist, string $title)
     {
-        $track = Track::fromTitleAndArtist($title, $artist);
+        $track = TrackInfo::findByTitleAndArtist($title, $artist);
 
         if ($track === null) {
             throw new ModelNotFoundException("history item '$source.$play'");
@@ -21,7 +21,8 @@ class TrackController extends Controller
             'spotify_extended' => 'Spotify',
             'spotify' => 'Spotify',
             'navidrome' => 'Navidrome',
-            default => "?? $source ??",
+            'wavio' => 'Wavio',
+            default => throw new Exception("unknown source '$source'"),
         };
 
         $formatDayOfWeek = fn (int $day) => match ($day) {
@@ -48,7 +49,6 @@ class TrackController extends Controller
             'formatPlay' => $formatPlay,
             'formatDuration' => $formatDuration,
             'formatCount' => $formatCount,
-            'anyPlay' => $track->firstPlay(),
         ]);
     }
 }
