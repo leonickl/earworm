@@ -196,8 +196,8 @@ class TrackInfo extends Model
             throw new Exception("needs an isrc to fetch preview");
         }
 
-        $url = (new DeezerApiService)->previewByIsrc($isrc);
-        
+        $url = (new DeezerApiService)->preview($isrc, $this->artist, $this->title);
+
         DeezerPreview::ensure(
             isrc: $isrc,
             url: $url,

@@ -59,6 +59,6 @@ class DeezerApiService
 
     public function preview(string $isrc, string $artist, string $title): ?string
     {
-        return previewByIsrc($isrc) ?? previewBySearch($artist, $title);
+        return $this->previewByIsrc($isrc) ?? $this->previewBySearch($artist, $title);
     }
 }
