@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Services\SpotifyApiService;
+use App\Services\DeezerApiService;
 use Exception;
 use PXP\Data\DB;
 use PXP\Data\Model;
@@ -83,6 +84,26 @@ class TrackInfo extends Model
         );
     }
 
+    public function isrc(): ?SpotifyIsrc
+    {
+        if ($this->track_id === null) {
+            throw new Exception('isrc only available for track with track_id');
+        }
+
+        return SpotifyIsrc::findByOrNull('track_id', $this->track_id);
+    }
+
+    public function preview(): ?DeezerPreview
+    {
+        $isrc = $this->isrc()?->isrc;
+
+        if ($isrc === null) {
+            throw new Exception('preview only available for track with isrc');
+        }
+
+        return DeezerPreview::findByOrNull('isrc', $isrc);
+    }
+
     /**
      * searches for an updated version of this same track info
      */
@@ -97,12 +118,6 @@ class TrackInfo extends Model
             throw new Exception('can only repair track infos with track_id');
         }
 
-        if (count($this->covers()) > 0) {
-            info("'$this->title' by '$this->artist' already has covers");
-
-            return $this;
-        }
-
         $items = [
             ...SpotifyExtendedItem::findAllBy('track_id', $this->track_id),
             ...SpotifyItem::findAllBy('track_id', $this->track_id),
@@ -112,10 +127,17 @@ class TrackInfo extends Model
             throw new Exception("no items with track id '$this->track_id' found");
         }
 
-        info("'$this->title' by '$this->artist': ");
-
         $details = (new SpotifyApiService)->trackDetails($this->track_id);
 
+        $this->repairAlbumId($items, $details);
+        $this->repairCovers($details);
+        $this->repairIsrc($details);
+
+        return $this->reload();
+    }
+
+    private function repairAlbumId(array $items, object $details): void
+    {
         foreach ($items as $item) {
             if ($item->album_id === null) {
                 $item->fill(album_id: $details->album->id)->save();
@@ -123,6 +145,15 @@ class TrackInfo extends Model
         }
 
         info("added album id '{$details->album->id} to ".count($items)." items'");
+    }
+
+    private function repairCovers(object $details): void
+    {
+        if (count($this->covers()) > 0) {
+            info("'$this->title' by '$this->artist' already has covers");
+
+            return;
+        }
 
         foreach ($details->album->images as $cover) {
             $ensured = SpotifyCover::ensure(
@@ -132,10 +163,46 @@ class TrackInfo extends Model
             );
 
             info($ensured
-                ? "- cover existed ($cover->width)"
-                : "- created cover ($cover->width)");
+                ? "'$this->title' by '$this->artist' - cover existed ($cover->width)"
+                : "'$this->title' by '$this->artist' - created cover ($cover->width)");
+        }
+    }
+
+    private function repairIsrc(object $details)
+    {
+        if ($this->isrc() !== null) {
+            info("'$this->title' by '$this->artist' already has an isrc");
+
+            return;
         }
 
-        return $this->reload();
+        SpotifyIsrc::ensure(
+            trackId: $this->track_id,
+            isrc: $details->external_ids?->isrc,
+        );
+    }
+
+    public function repairPreview(): self
+    {
+        if ($this->preview() !== null) {
+            info("'$this->title' by '$this->artist' already has a preview");
+
+            return $this;
+        }
+
+        $isrc = $this->isrc()?->isrc;
+
+        if ($isrc === null) {
+            throw new Exception("needs an isrc to fetch preview");
+        }
+
+        $url = (new DeezerApiService)->previewByIsrc($isrc);
+        
+        DeezerPreview::ensure(
+            isrc: $isrc,
+            url: $url,
+        );
+
+        return $this;
     }
 }

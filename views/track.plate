@@ -12,6 +12,11 @@
     <div><b>Latest</b> – {{ $formatPlay($track->latestPlay()) }}</div>
     <div>{{ $formatDuration($track->duration()) }}</div>
     <div>{{ $formatCount($track->itemCount()) }}</div>
+    <div>
+        <audio controls autoplay>
+            <source src="{{ route('preview', artist: $track->artist, title: $track->title)  }}" type="audio/mpeg">
+        </audio>
+    </div>
 </div>
 
 {{ # TODO: }}

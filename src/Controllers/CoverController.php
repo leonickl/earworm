@@ -35,7 +35,7 @@ class CoverController extends Controller
     {
         $identifier = array_last(explode('/', $url));
 
-        if (! preg_match('/^[a-z0-9]*$/', $identifier)) {
+        if (! preg_match('/^[a-zA-Z0-9]*$/', $identifier)) {
             throw new Exception("invalid image identifier '$identifier'");
         }
 

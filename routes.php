@@ -1,6 +1,7 @@
 <?php
 
 use App\Controllers\CoverController;
+use App\Controllers\PreviewController;
 use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
@@ -33,6 +34,7 @@ Route::group(
     Route::get('/artists/{artist}/tracks/{title}')->do(TrackController::class, 'track')->name('track'),
 
     Route::get('/artists/{artist}/tracks/{title}/cover/{size}')->do(CoverController::class, 'cover')->name('cover'),
+    Route::get('/artists/{artist}/tracks/{title}/preview')->do(PreviewController::class, 'preview')->name('preview'),
 
     Route::get('/settings')->do(SettingsController::class, 'index')->name('settings'),
 
