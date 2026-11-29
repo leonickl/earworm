@@ -6,7 +6,7 @@ use PXP\Http\Controllers\Controller;
 use App\Models\SpotifyCover;
 use App\Models\SpotifyExtendedItem;
 use App\Models\Item;
-use App\Services\RepairService;
+use App\Models\TrackInfo;
 use Exception;
 
 class CoverController extends Controller
@@ -23,25 +23,23 @@ class CoverController extends Controller
             throw new Exception("history item '$source.$play'");
         }
 
-        $spotifyItem = SpotifyExtendedItem::findByTitleAndArtist(
+        $info = TrackInfo::findByTitleAndArtist(
             title: $item->title,
             artist: $item->artist,
         );
 
-        if ($spotifyItem === null) {
-            throw new Exception("no spotify extended history item for '$item->title' by '$item->artist'");
+        if ($info === null) {
+            throw new Exception("no track info for '$item->title' by '$item->artist'");
         }
 
-        $covers = $spotifyItem->covers();
+        $covers = $info->covers();
 
         if (count($covers) === 0) {
-            if ($spotifyItem->track_id === null) {
-                throw new Exception("'$spotifyItem->title' by '$spotifyItem->artist' has neither cover, nor track id");
-            }
+            $covers = $info->repair()->reload()->covers();
+        }
 
-            (new RepairService)->repair($spotifyItem->track_id);
-
-            $covers = SpotifyExtendedItem::find($play)->covers();
+        if (count($covers) === 0) {
+            throw new Exception("still no covers after repair");
         }
 
         header('Content-Type: image/jpeg');

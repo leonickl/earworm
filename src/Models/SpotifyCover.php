@@ -36,13 +36,4 @@ class SpotifyCover extends Model
 
         return false;
     }
-
-    public static function allForItem(SpotifyExtendedItem $item): Vector
-    {
-        if ($item->album_id === null || trim($item->album_id) === '') {
-            return v();
-        }
-
-        return self::findAllBy('album_id', $item->album_id);
-    }
 }

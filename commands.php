@@ -3,7 +3,6 @@
 use App\Import;
 use App\Ranking;
 use PXP\Console\Command;
-use App\Services\RepairService;
 
 Command::new('import:spotify-extended', function () {
     (new Import\SpotifyExtended)->persistAll();
@@ -35,12 +34,4 @@ Command::new('top:artists', function (?string $criterion = null) {
     }
 
     new Ranking\Artists(Ranking\Criterion::from($criterion))->list()->dd();
-});
-
-Command::new('repair:albums', function () {
-    $service = new RepairService;
-
-    while ($service->repairAll());
-
-    echo "added all missing albums\n";
 });
