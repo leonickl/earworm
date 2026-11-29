@@ -55,7 +55,7 @@
 
     table.styled tr {
         display: grid;
-        grid-template-columns: 60px auto 50px;
+        grid-template-columns: 60px auto 60px;
         align-items: center;
         column-gap: 0.5rem;
         row-gap: 0.2rem;
@@ -139,22 +139,30 @@
      * gets one column per stat.
      */
     table.on-repeat tr {
-        grid-template-columns: 1fr auto auto auto;
+        grid-template-columns: 60px auto auto 20px;
     }
 
-    table.on-repeat .td-meta:nth-child(4) {
-        grid-column: 2;
+    table.on-repeat .td-meta+.td-meta::before {
+        content: "";
+        margin-inline: 0.3rem;
     }
 
-    table.on-repeat .td-meta:nth-child(5) {
+    table.on-repeat .td-meta-duration {
+        grid-row: 1;
         grid-column: 3;
     }
 
-    table.on-repeat .td-meta:nth-child(6) {
-        grid-column: 4;
+    table.on-repeat .td-meta-count {
+        grid-row: 2;
+        grid-column: 3;
+    }
+
+    table.on-repeat .td-meta-repeat {
+        grid-row: 3;
+        grid-column: 3;
     }
 
     table.on-repeat .td-check {
-        grid-column: 4;
+        grid-area: 1 / 4 / 4 / 5;
     }
 }
