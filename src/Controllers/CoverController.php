@@ -39,11 +39,11 @@ class CoverController extends Controller
             throw new Exception("invalid image identifier '$identifier'");
         }
 
-        if (! file_exists(path('cache/covers'))) {
-            mkdir(path('cache/covers'), recursive: true);
+        if (! file_exists(path('storage/covers'))) {
+            mkdir(path('storage/covers'), recursive: true);
         }
 
-        $local = path("cache/covers/$identifier.jpg");
+        $local = path("storage/covers/$identifier.jpg");
 
         if (! file_exists($local)) {
             file_put_contents($local, file_get_contents($url));
