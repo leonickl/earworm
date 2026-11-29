@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use PXP\Data\Model;
-use PXP\Ds\Vector;
 
 /**
  * @property-read int $id

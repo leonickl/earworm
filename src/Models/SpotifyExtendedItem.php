@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use PXP\Data\Model;
-use PXP\Ds\Vector;
-use PXP\Data\DB;
 
 /**
  * @property-read string $time

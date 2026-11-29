@@ -2,14 +2,10 @@
 
 namespace App\Models;
 
-use PXP\Data\Model;
-use PXP\Data\DB;
-use PXP\Ds\Vector;
 use App\Services\SpotifyApiService;
-use App\Models\SpotifyExtendedItem;
-use App\Models\SpotifyItem;
-use App\Models\SpotifyCover;
 use Exception;
+use PXP\Data\DB;
+use PXP\Data\Model;
 
 /**
  * @property-read string title
@@ -55,7 +51,7 @@ class TrackInfo extends Model
     public function repair(): self
     {
         if ($this->track_id === null) {
-            throw new Exception("can only repair track infos with track_id");
+            throw new Exception('can only repair track infos with track_id');
         }
 
         if (count($this->covers()) > 0) {

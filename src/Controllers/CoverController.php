@@ -2,12 +2,9 @@
 
 namespace App\Controllers;
 
-use PXP\Http\Controllers\Controller;
-use App\Models\SpotifyCover;
-use App\Models\SpotifyExtendedItem;
-use App\Models\Item;
 use App\Models\TrackInfo;
 use Exception;
+use PXP\Http\Controllers\Controller;
 
 class CoverController extends Controller
 {
@@ -26,7 +23,7 @@ class CoverController extends Controller
         }
 
         if (count($covers) === 0) {
-            throw new Exception("still no covers after repair");
+            throw new Exception('still no covers after repair');
         }
 
         header('Content-Type: image/jpeg');

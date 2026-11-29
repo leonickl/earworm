@@ -1,5 +1,6 @@
 <?php
 
+use App\Controllers\CoverController;
 use App\Controllers\ImportController;
 use App\Controllers\MainController;
 use App\Controllers\RankingController;
@@ -7,7 +8,6 @@ use App\Controllers\SettingsController;
 use App\Controllers\SpotifyApiController;
 use App\Controllers\TimelineController;
 use App\Controllers\TrackController;
-use App\Controllers\CoverController;
 use PXP\Auth\Controllers\LoginController;
 use PXP\Auth\Controllers\VerificationController;
 use PXP\Auth\Middleware\InteractiveAuth;
@@ -23,42 +23,30 @@ Route::get('/')->do(MainController::class, 'main')
     ->name('main');
 
 Route::group(
-    Route::get('/top')->do(RankingController::class, 'top')
-        ->name('top'),
-    Route::get('/top/tracks')->do(RankingController::class, 'topTracks')
-        ->name('top.tracks'),
-    Route::get('/top/artists')->do(RankingController::class, 'topArtists')
-        ->name('top.artists'),
-    Route::get('/top/tracks-on-repeat')->do(RankingController::class, 'topTracksOnRepeat')
-        ->name('top.tracks.on.repeat'),
+    Route::get('/top')->do(RankingController::class, 'top')->name('top'),
+    Route::get('/top/tracks')->do(RankingController::class, 'topTracks')->name('top.tracks'),
+    Route::get('/top/artists')->do(RankingController::class, 'topArtists')->name('top.artists'),
+    Route::get('/top/tracks-on-repeat')->do(RankingController::class, 'topTracksOnRepeat')->name('top.tracks.on.repeat'),
 
-    Route::get('/timeline')->do(TimelineController::class, 'index')
-        ->name('timeline'),
+    Route::get('/timeline')->do(TimelineController::class, 'index')->name('timeline'),
 
-    Route::get('/artists/{artist}/tracks/{title}')->do(TrackController::class, 'track')
-        ->name('track'),
+    Route::get('/artists/{artist}/tracks/{title}')->do(TrackController::class, 'track')->name('track'),
 
-    Route::get('/artists/{artist}/tracks/{title}/cover/{size}')->do(CoverController::class, 'cover')
-        ->name('cover'),
+    Route::get('/artists/{artist}/tracks/{title}/cover/{size}')->do(CoverController::class, 'cover')->name('cover'),
 
-    Route::get('/settings')->do(SettingsController::class, 'index')
-        ->name('settings'),
+    Route::get('/settings')->do(SettingsController::class, 'index')->name('settings'),
 
     Route::post('/import/spotify-extended')->do(ImportController::class, 'spotifyExtended'),
     Route::post('/import/spotify')->do(ImportController::class, 'spotify'),
     Route::post('/import/navidrome')->do(ImportController::class, 'navidrome'),
     Route::post('/import/wavio')->do(ImportController::class, 'wavio'),
 
-    Route::get('/spotify-callback')->do(SpotifyApiController::class, 'callback')
-        ->name('spotify-redirect'),
+    Route::get('/spotify-callback')->do(SpotifyApiController::class, 'callback')->name('spotify-redirect'),
 
-    Route::get('/spotify/connect')->do(SpotifyApiController::class, 'connect')
-        ->name('spotify-connect'),
-    Route::get('/spotify/disconnect')->do(SpotifyApiController::class, 'disconnect')
-        ->name('spotify-disconnect'),
+    Route::get('/spotify/connect')->do(SpotifyApiController::class, 'connect')->name('spotify-connect'),
+    Route::get('/spotify/disconnect')->do(SpotifyApiController::class, 'disconnect')->name('spotify-disconnect'),
 
-    Route::get('/spotify/recently-played')->do(SpotifyApiController::class, 'recentlyPlayed')
-        ->name('spotify-recently-played'),
+    Route::get('/spotify/recently-played')->do(SpotifyApiController::class, 'recentlyPlayed')->name('spotify-recently-played'),
 )
     ->middleware(InteractiveAuth::class)
     ->middleware(VerifiedEmail::class);
