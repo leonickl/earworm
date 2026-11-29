@@ -26,8 +26,31 @@ class CoverController extends Controller
             throw new Exception('still no covers after repair');
         }
 
+        $url = $covers[$size] ?? array_first($covers);
+
+        return $this->load($url);
+    }
+
+    private function load(string $url)
+    {
+        $identifier = array_last(explode('/', $url));
+
+        if (! preg_match('/^[a-z0-9]*$/', $identifier)) {
+            throw new Exception("invalid image identifier '$identifier'");
+        }
+
+        if (! file_exists(path('cache/covers'))) {
+            mkdir(path('cache/covers'), recursive: true);
+        }
+
+        $local = path("cache/covers/$identifier.jpg");
+
+        if (! file_exists($local)) {
+            file_put_contents($local, file_get_contents($url));
+        }
+
         header('Content-Type: image/jpeg');
 
-        return file_get_contents($covers[$size] ?? array_first($covers));
+        return file_get_contents($local);
     }
 }
