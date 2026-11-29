@@ -25,10 +25,10 @@
                     <tr>
                         <td class="td-rank text-light">{{ $index + 1 }}</td>
                         <td class="td-cover">
-                            <img src="{{ route('cover', source: $track->source, play: $track->play, size: 64) }}" alt=" " class="cover" />
+                            <img src="{{ route('cover', artist: $track->artist, title: $track->title, size: 64) }}" alt=" " class="cover" />
                         </td>
                         <td class="td-title">
-                            <a href="{{ route('track', source: $track->source, play: $track->play) }}">{{ $track->title }}</a>
+                            <a href="{{ route('track', artist: $track->artist, title: $track->title) }}">{{ $track->title }}</a>
                         </td>
                         </td>
                         <td class="td-artist text-light">{{ $track->artist }}</td>

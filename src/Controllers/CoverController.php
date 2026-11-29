@@ -11,25 +11,12 @@ use Exception;
 
 class CoverController extends Controller
 {
-    public function cover(string $source, int $play, int $size)
+    public function cover(string $artist, string $title, int $size)
     {
-        $item = Item::select()
-            ->whereIs('source', $source)
-            ->whereIs('id', $play)
-            ->get()
-            ->first();
-
-        if ($item === null) {
-            throw new Exception("history item '$source.$play'");
-        }
-
-        $info = TrackInfo::findByTitleAndArtist(
-            title: $item->title,
-            artist: $item->artist,
-        );
+        $info = TrackInfo::findByTitleAndArtist(title: $title, artist: $artist);
 
         if ($info === null) {
-            throw new Exception("no track info for '$item->title' by '$item->artist'");
+            throw new Exception("no track info for '$info->title' by '$info->artist'");
         }
 
         $covers = $info->covers();

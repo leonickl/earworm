@@ -9,9 +9,9 @@ use PXP\Http\Controllers\Controller;
 
 class TrackController extends Controller
 {
-    public function track(string $source, int $play)
+    public function track(string $artist, string $title)
     {
-        $track = Track::findByPlay($source, $play);
+        $track = Track::fromTitleAndArtist($title, $artist);
 
         if ($track === null) {
             throw new ModelNotFoundException("history item '$source.$play'");

@@ -35,10 +35,10 @@ Route::group(
     Route::get('/timeline')->do(TimelineController::class, 'index')
         ->name('timeline'),
 
-    Route::get('/plays/{source}/{play}/track')->do(TrackController::class, 'track')
+    Route::get('/artists/{artist}/tracks/{title}')->do(TrackController::class, 'track')
         ->name('track'),
 
-    Route::get('/plays/{source}/{play}/cover/{size}')->do(CoverController::class, 'cover')
+    Route::get('/artists/{artist}/tracks/{title}/cover/{size}')->do(CoverController::class, 'cover')
         ->name('cover'),
 
     Route::get('/settings')->do(SettingsController::class, 'index')
