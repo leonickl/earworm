@@ -16,6 +16,6 @@ with best as (
     from history
     where deleted_at is null
 )
-select case(title as text), case(artist as text), track_id, album_id, deleted_at
+select title, artist, track_id, album_id, deleted_at
 from best
 where rn = 1;
