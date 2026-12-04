@@ -4,11 +4,14 @@ namespace App\Models;
 
 use App\Services\SpotifyApiService;
 use App\Services\DeezerApiService;
+use App\Services\LocalFileService;
 use Exception;
 use PXP\Data\DB;
 use PXP\Data\Model;
 use App\Models\Item;
 use PXP\Data\Query\Select;
+use PXP\Ds\Vector;
+use getID3;
 
 /**
  * @property-read string title
@@ -70,18 +73,20 @@ class TrackInfo extends Model
             ->count;
     }
 
-    public function covers(): array
+    public function spotifyCovers(): Vector
     {
         if ($this->album_id === null || trim($this->album_id) === '') {
-            return [];
+            return v();
         }
 
-        $covers = SpotifyCover::findAllBy('album_id', $this->album_id);
+        return SpotifyCover::findAllBy('album_id', $this->album_id);
+    }
 
-        return array_combine(
-            keys: $covers->pluck('size')->toArray(),
-            values: $covers->pluck('url')->toArray(),
-        );
+    public function localCovers(): Vector
+    {
+        $file = (new LocalFileService)->exists($this->title, $this->artist);
+
+        return LocalCover::findAllBy('file', $file);
     }
 
     public function isrc(): ?SpotifyIsrc
@@ -110,6 +115,47 @@ class TrackInfo extends Model
     public function reload(): self
     {
         return self::findByTitleAndArtist($this->title, $this->artist);
+    }
+
+    public function repairLocal(): self
+    {
+        $service = new LocalFileService;
+
+        $file = $service->exists($this->title, $this->artist);
+
+        if ($file === null) {
+            throw new Exception('can only repair track infos with existing local file');
+        }
+
+        $covers = LocalCover::findAllBy('file', $file);
+
+        if ($covers->count() > 0) {
+            info("'$this->title' by '$this->artist' already has local covers");
+
+            return $this;
+        }
+
+        $directory = config('local-music-directory');
+
+        $info = (new getID3)->analyze("$directory/$file");
+
+        $images = v(...$info['comments']['picture'])
+            ->map(fn ($image) => $image['data']);
+
+        foreach ($images as $image) {
+            $uuid = uuid();
+            $imagefile = path("storage/covers/$uuid.jpg");
+
+            if (file_exists($imagefile)) {
+                throw new Exception("uuid collision for $uuid");
+            }
+
+            file_put_contents($imagefile, $image);
+
+            LocalCover::create(file: $file, uuid: $uuid);
+        }
+
+        return $this;
     }
 
     public function repair(): self
@@ -149,8 +195,8 @@ class TrackInfo extends Model
 
     private function repairCovers(object $details): void
     {
-        if (count($this->covers()) > 0) {
-            info("'$this->title' by '$this->artist' already has covers");
+        if (count($this->spotifyCovers()) > 0) {
+            info("'$this->title' by '$this->artist' already has spotify covers");
 
             return;
         }

@@ -25,6 +25,7 @@ return [
     'spotify-history-directory' => env('SPOTIFY_HISTORY_DIRECTORY'),
     'navidrome-database-file' => env('NAVIDROME_DATATBASE_FILE'),
     'navidrome-user-id' => env('NAVIDROME_USER_ID'),
+    'local-music-directory' => env('LOCAL_MUSIC_DIRECTORY'),
 
     'modules' => [
         'auth' => 'leonickl/pxp-auth',

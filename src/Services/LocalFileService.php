@@ -4,12 +4,20 @@ namespace App\Services;
 
 use PXP\Data\DB;
 use PXP\Lib\Log;
+use getID3;
+use App\Models\LocalCover;
+use PXP\Ds\Vector;
 
 class LocalFileService
 {
+    private function db(): DB
+    {
+        return DB::init(config('navidrome-database-file'));
+    }
+
     public function exists(string $title, string $artist): ?string
     {
-        $found = DB::init(config('navidrome-database-file'))
+        $found = $this->db()
             ->select(
                 'select path, title, artist from media_file '
                     .'where title collate nocase = ? and artist collate nocase = ?',

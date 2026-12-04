@@ -5,7 +5,8 @@
     "require": {
         "ext-pdo": "*",
         "leonickl/pxp-core": "^5.13",
-        "leonickl/pxp-auth": "^1.0"
+        "leonickl/pxp-auth": "^1.0",
+        "james-heinrich/getid3": "^1.9"
     },
     "require-dev": {
         "laravel/pint": "^1.24",
