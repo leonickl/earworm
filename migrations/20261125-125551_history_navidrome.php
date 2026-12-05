@@ -5,10 +5,10 @@ use PXP\Data\Migrations\Migration;
 
 return new Migration(function (DB $db) {
     $db->create('history_navidrome', [
-        'time' => 'string not null',
+        'time' => 'text not null',
         'duration' => 'int not null',
-        'title' => 'string not null',
-        'artist' => 'string not null',
+        'title' => 'text not null',
+        'artist' => 'text not null',
     ]);
 
     $db->sql(<<<'SQL'

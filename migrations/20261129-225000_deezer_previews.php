@@ -5,7 +5,7 @@ use PXP\Data\Migrations\Migration;
 
 return new Migration(function (DB $db) {
     $db->create('deezer_previews', [
-        'isrc' => 'string not null',
-        'url' => 'string not null',
+        'isrc' => 'text not null',
+        'url' => 'text not null',
     ]);
 });

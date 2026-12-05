@@ -5,8 +5,8 @@ use PXP\Data\Migrations\Migration;
 
 return new Migration(function (DB $db) {
     $db->create('spotify_covers', [
-        'album_id' => 'string',
+        'album_id' => 'text',
         'size' => 'int',
-        'url' => 'string',
+        'url' => 'text',
     ]);
 });

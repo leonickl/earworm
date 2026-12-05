@@ -5,7 +5,7 @@ use PXP\Data\Migrations\Migration;
 
 return new Migration(function (DB $db) {
     $db->create('spotify_isrcs', [
-        'track_id' => 'string not null',
-        'isrc' => 'string not null',
+        'track_id' => 'text not null',
+        'isrc' => 'text not null',
     ]);
 });
