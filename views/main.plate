@@ -1,4 +1,4 @@
-<h1>My Music</h1>
+<h1>{{ config('title') }}</h1>
 
 <div class="column">
     {{ if: auth() }}

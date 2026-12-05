@@ -4,7 +4,7 @@ use PXP\Auth\Models\Identity;
 use PXP\Auth\Models\User;
 
 return [
-    'title' => 'MyMusic',
+    'title' => 'Earworm 🪱',
 
     'app-url' => env('APP_URL', 'http://localhost:8085'),
     'port' => env('APP_PORT', 8085),
