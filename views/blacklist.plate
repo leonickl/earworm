@@ -1,0 +1,9 @@
+{{ plug: 'head', title: 'Blacklist' }}
+
+<ul style="margin-left: 1rem">
+    {{ each: $blacklist as $item }}
+        <li>
+            <a href="{{ route('artist', artist: $item->artist) }}">{{ $item->artist }}</a>
+        </li>
+    {{ each; }}
+</ul>

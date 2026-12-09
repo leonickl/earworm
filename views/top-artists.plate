@@ -19,7 +19,9 @@
             <tbody>
                 {{ each: $list as $index => $artist }}
                     <tr>
-                        <td class="td-rank text-light">{{ $index + 1 }}</td>
+                        <td class="td-rank text-light">
+                            <a href="{{ route('artist', artist: $artist->artist) }}">{{ $index + 1 }}</a>
+                        </td>
                         <td class="td-artist text-light">{{ $artist->artist }}</td>
                         <td class="td-meta text-center text-bold">{{ $artist->total }}</td>
                     </tr>

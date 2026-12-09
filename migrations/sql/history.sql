@@ -51,4 +51,4 @@ select * from (
     left join spotify_aliases as ali
     on hist.title = ali.spotify_title and hist.artist = ali.spotify_artist
 ) as sub
-where artist not in (select artist from blacklist_artists);
+where artist not in (select artist from blacklist_artists where deleted_at is null);

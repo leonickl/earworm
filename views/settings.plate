@@ -19,6 +19,11 @@
     {{ else: }}
         <a class="btn" href="{{ route('spotify-connect') }}">Connect Spotify</a>
     {{ if; }}
+
+
+    <h2>Blacklist</h2>
+
+    <a class="btn" href="{{ route('blacklist') }}">Artists</a>
 </div>
 
 <script>

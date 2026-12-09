@@ -1,5 +1,7 @@
 <?php
 
+use App\Controllers\ArtistController;
+use App\Controllers\BlacklistController;
 use App\Controllers\CoverController;
 use App\Controllers\PreviewController;
 use App\Controllers\ImportController;
@@ -31,6 +33,8 @@ Route::group(
 
     Route::get('/timeline')->do(TimelineController::class, 'index')->name('timeline'),
 
+    Route::get('/artists/{artist}')->do(ArtistController::class, 'show')->name('artist'),
+
     Route::get('/artists/{artist}/tracks/{title}')->do(TrackController::class, 'track')->name('track'),
 
     Route::get('/artists/{artist}/tracks/{title}/cover/{size}')->do(CoverController::class, 'cover')->name('cover'),
@@ -42,6 +46,10 @@ Route::group(
     Route::post('/import/spotify')->do(ImportController::class, 'spotify'),
     Route::post('/import/navidrome')->do(ImportController::class, 'navidrome'),
     Route::post('/import/wavio')->do(ImportController::class, 'wavio'),
+
+    Route::get('/blacklist')->do(BlacklistController::class, 'index')->name('blacklist'),
+    Route::post('/blacklist/{artist}')->do(BlacklistController::class, 'add')->name('blacklist.add'),
+    Route::post('/blacklist/{artist}/remove')->do(BlacklistController::class, 'remove')->name('blacklist.remove'),
 
     Route::get('/spotify-callback')->do(SpotifyApiController::class, 'callback')->name('spotify-redirect'),
 

@@ -1,0 +1,13 @@
+{{ plug: 'head', title: $artist }}
+
+{{ if: $blacklist }}
+    {{ plug: 'button',
+        href: route('blacklist.remove', artist: $artist),
+        styles: 'background-color: #e69f1d',
+        label: 'Remove from Blacklist' }}
+{{ else: }}
+    {{ plug: 'button',
+        href: route('blacklist.add', artist: $artist),
+        styles: 'background-color: #d21111',
+        label: 'Add to Blacklist' }}
+{{ if; }}
