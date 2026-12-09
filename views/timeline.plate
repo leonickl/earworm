@@ -31,7 +31,9 @@
                     <td class="td-title">
                         <a href="{{ route('track', artist: $play->artist, title: $play->title) }}">{{ $play->title }}</a>
                     </td>
-                    <td class="td-artist text-light">{{ $play->artist }}</td>
+                    <td class="td-artist text-light">
+                        <a href="{{ route('artist', artist: $play->artist) }}">{{ $play->artist }}</a>
+                    </td>
                     <td class="td-meta text-right">
                         {{ $play->time()->format($previous_date === $date ? 'H:i' : 'Y-m-d H:i') }}
                     </td>

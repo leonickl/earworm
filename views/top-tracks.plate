@@ -31,7 +31,9 @@
                             <a href="{{ route('track', artist: $track->artist, title: $track->title) }}">{{ $track->title }}</a>
                         </td>
                         </td>
-                        <td class="td-artist text-light">{{ $track->artist }}</td>
+                        <td class="td-artist text-light">
+                            <a href="{{ route('artist', artist: $track->artist) }}">{{ $track->artist }}</a>
+                        </td>
                         <td class="td-meta text-center text-bold">{{ $track->total }}</td>
                         <td class="td-check">
                             {{ if: $track = $existsLocally($track->title, $track->artist) }}

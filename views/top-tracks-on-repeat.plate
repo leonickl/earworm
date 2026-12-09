@@ -39,7 +39,9 @@
                         <td class="td-title">
                             <a href="{{ route('track', artist: $track->artist, title: $track->title) }}">{{ $track->title }}</a>
                         </td>
-                        <td class="td-artist text-light">{{ $track->artist }}</td>
+                        <td class="td-artist text-light">
+                            <a href="{{ route('artist', artist: $track->artist) }}">{{ $track->artist }}</a>
+                        </td>
                         <td class="td-meta td-meta-duration text-center text-bold">{{ $track->total_duration }}</td>
                         <td class="td-meta td-meta-count text-center text-bold">{{ $track->total_count }}</td>
                         <td class="td-meta td-meta-repeat text-center text-bold">{{ $track->repeatcount }}</td>
