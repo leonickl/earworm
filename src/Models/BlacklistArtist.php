@@ -15,18 +15,18 @@ class BlacklistArtist extends Model
 {
     protected string $table = 'blacklist_artists';
 
-    public static function findByArtist(string $artist): ?self
+    public static function findByArtist(string $artist, bool $deleted = false): ?self
     {
         return self::select()
             ->whereIs('artist', $artist)
-            ->deleted(true)
+            ->deleted($deleted)
             ->get()
             ->first();
     }
 
     public static function add(string $artist): self
     {
-        $existing = self::findByArtist($artist);
+        $existing = self::findByArtist($artist, deleted: true);
 
         if ($existing === null) {
             return self::create(artist: $artist);
